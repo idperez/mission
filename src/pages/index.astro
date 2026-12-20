@@ -1,12 +1,72 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import HeroVideo from '../components/HeroVideo.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import WeekendBanner from '../components/WeekendBanner.astro';
+import WelcomeTeam from '../components/WelcomeTeam.astro';
+import FeaturedMessage from '../components/FeaturedMessage.astro';
+import { church } from '../data/church';
+
+import CommunityBoard from '../components/CommunityBoard.astro';
 ---
 
-<BaseLayout title="Hello World | MISSION Community Church">
-  <main class="grid min-h-svh place-content-center gap-5 px-6 text-center">
-    <p class="text-xs font-bold tracking-[0.16em] uppercase">Mission Community Church</p>
-    <h1 class="text-5xl font-bold tracking-tighter sm:text-7xl lg:text-9xl">
-      Hello World<span class="text-amber-400" aria-hidden="true">.</span>
-    </h1>
+<BaseLayout
+  title="MISSION Community Church | Gilbert, Arizona"
+  description="Join us this weekend at MISSION Community Church in Gilbert, Arizona. Find service times, directions, programs for kids and youth, and ways to get connected."
+>
+  <SiteHeader />
+  <main id="main" tabindex="-1" class="isolate">
+    <div class="welcome-gradient">
+      <section aria-labelledby="welcome-heading" class="relative isolate">
+        <div class="container-x grid items-center gap-6 pt-7 sm:gap-10 sm:pt-13 md:grid-cols-[0.95fr_1.05fr] md:gap-8 lg:gap-[clamp(2rem,4vw,4rem)] lg:pt-15">
+          <div>
+            <p class="eyebrow"><span>{church.city}</span><span aria-hidden="true" class="tracking-normal">🌵</span></p>
+            <h1 id="welcome-heading" class="h-display mt-4 text-[clamp(2.85rem,7.4vw,4.65rem)] leading-[0.97] sm:mt-5 md:text-[clamp(3rem,6.1vw,4.3rem)] lg:text-[clamp(3.9rem,5.9vw,5.5rem)]">
+              There’s a seat<br /> <span class="inline-block bg-[linear-gradient(transparent_85%,var(--color-accent-mark)_85%,var(--color-accent-mark)_94%,transparent_94%)]">saved for you.</span>
+            </h1>
+            <p class="mt-4 max-w-[29rem] text-pretty text-lg leading-normal text-muted sm:mt-5 sm:text-xl">
+              We’re a community of broken people being transformed by Jesus. Come worship with us this weekend.
+            </p>
+            <div class="mt-5 grid justify-items-start gap-4 sm:mt-7">
+              <div class="flex flex-wrap items-center gap-2 sm:gap-x-4 sm:gap-y-3">
+                <a href="#visit" class="btn-primary px-3 sm:px-5">Plan your visit <span aria-hidden="true">→</span></a>
+                <a href={church.links.watchLive} class="btn-outline px-3 sm:px-5">Watch online</a>
+              </div>
+              <SocialLinks />
+              <a href="#meet-the-pastors" class="link min-h-6 text-sm">Meet Kevin &amp; Landon <span aria-hidden="true">↓</span></a>
+            </div>
+            <a href={church.directions} class="link mt-1 text-sm sm:hidden">{church.street}, Gilbert <span aria-hidden="true">↗</span></a>
+          </div>
+          <HeroVideo />
+        </div>
+      </section>
+
+      <WeekendBanner />
+    </div>
+
+    <WelcomeTeam />
+
+    <FeaturedMessage />
+
+    <CommunityBoard />
   </main>
+  <SiteFooter />
 </BaseLayout>
+
+<style>
+  .welcome-gradient {
+    position: relative;
+  }
+  .welcome-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -12rem;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.65;
+    background-image: linear-gradient(to bottom right in oklab, var(--color-wash), var(--color-wash-end));
+    mask-image: linear-gradient(to bottom, black calc(100% - 24rem), transparent);
+  }
+</style>

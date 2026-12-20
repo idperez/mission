@@ -1,0 +1,22 @@
+<button
+  type="button"
+  data-theme-toggle
+  data-theme-pending
+  aria-label="Dark mode"
+  aria-pressed="false"
+  class="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-white/80 hover:text-white"
+>
+  <svg data-moon aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.7 15.2a8.8 8.8 0 0 1-11.9-11.9 9 9 0 1 0 11.9 11.9Z" />
+  </svg>
+  <svg data-sun aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19" />
+  </svg>
+</button>
+
+<style>
+  [data-theme-pending] { visibility: hidden; }
+  [data-sun], [aria-pressed="true"] [data-moon] { display: none; }
+  [aria-pressed="true"] [data-sun] { display: block; }
+</style>

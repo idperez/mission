@@ -1,21 +1,89 @@
 ---
+import { spring } from 'motion';
 import '../styles/global.css';
+import AskMission from '../components/AskMission.astro';
 
 interface Props {
   title: string;
+  description: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
+const hoverEnter = String(spring({ keyframes: [0, 1], duration: 220, bounce: 0.08 }));
+const hoverExit = String(spring({ keyframes: [0, 1], duration: 160, bounce: 0 }));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US" style={{ '--hover-enter': hoverEnter, '--hover-exit': hoverExit }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#efd7b0" />
+    {import.meta.env.DEV && (
+      <script is:inline>
+        const previewAccent = window.frameElement?.getAttribute('data-accent');
+        const previewTheme = window.frameElement?.getAttribute('data-preview-theme');
+        if (previewTheme === 'light' || previewTheme === 'dark') {
+          document.documentElement.dataset.previewTheme = previewTheme;
+          if (previewAccent) document.documentElement.style.setProperty('--color-accent-mark', previewAccent);
+        }
+      </script>
+    )}
+    <script is:inline>
+      (() => {
+        const storageKey = 'mission-theme';
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        const lightChromeColor = themeColor?.getAttribute('content') ?? '#efd7b0';
+        let preference;
+
+        try {
+          preference = localStorage.getItem(storageKey);
+        } catch {
+          // The system preference still works when storage is unavailable.
+        }
+
+        function applyTheme() {
+          const theme = document.documentElement.dataset.previewTheme ?? (preference === 'light' || preference === 'dark'
+            ? preference
+            : systemTheme.matches ? 'dark' : 'light');
+
+          document.documentElement.dataset.theme = theme;
+          themeColor?.setAttribute('content', theme === 'dark' ? '#2f281b' : lightChromeColor);
+
+          const toggle = document.querySelector('[data-theme-toggle]');
+          toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
+          toggle?.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+          toggle?.removeAttribute('data-theme-pending');
+        }
+
+        applyTheme();
+        document.addEventListener('DOMContentLoaded', applyTheme, { once: true });
+        systemTheme.addEventListener('change', applyTheme);
+
+        document.addEventListener('click', (event) => {
+          if (!(event.target instanceof Element) || !event.target.closest('[data-theme-toggle]')) return;
+          preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          try {
+            localStorage.setItem(storageKey, preference);
+          } catch {
+            // The chosen theme can still apply to this page.
+          }
+          applyTheme();
+        });
+
+        window.addEventListener('storage', (event) => {
+          if (event.key !== storageKey && event.key !== null) return;
+          preference = event.newValue;
+          applyTheme();
+        });
+      })();
+    </script>
     <title>{title}</title>
   </head>
-  <body class="bg-stone-50 font-sans text-stone-950 antialiased">
+  <body>
     <slot />
+    <AskMission />
   </body>
 </html>

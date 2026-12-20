@@ -1,0 +1,98 @@
+---
+import { church } from '../data/church';
+import { gatherings, gilbertDate, lastFeaturedDay } from '../data/gatherings';
+
+const today = gilbertDate();
+const nextGathering = gatherings
+  .filter(event => event.title === 'Meet the Pastors' && lastFeaturedDay(event) >= today)
+  .sort((a, b) => a.start.localeCompare(b.start))[0];
+const [hours, location] = nextGathering?.details.split(' · ') ?? [];
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC',
+});
+---
+
+{nextGathering && (
+  <aside data-pastors-through={lastFeaturedDay(nextGathering)} aria-labelledby="pastors-event-heading" class="ticket">
+    <a class="ticket-link" href={church.links.events + '/events/' + nextGathering.registration} data-hover-lift>
+      <h4 id="pastors-event-heading" class="ticket-title">{nextGathering.title}</h4>
+      <p class="ticket-details">
+        <time datetime={nextGathering.start}>{dateFormat.format(new Date(nextGathering.start + 'T12:00:00Z'))}</time>
+        {' · '}<span>{hours}</span>
+      </p>
+      <p class="ticket-location">{location}</p>
+      <span class="ticket-action">{nextGathering.action} <span aria-hidden="true">↗</span></span>
+    </a>
+  </aside>
+)}
+
+<style>
+  @reference "../styles/global.css";
+  .ticket {
+    position: absolute;
+    top: -1.65rem;
+    right: .75rem;
+    width: min(15rem, calc(100% - 14rem));
+    transform: rotate(-3deg);
+  }
+  .ticket[hidden] { display: none; }
+  .ticket-link {
+    position: relative;
+    display: block;
+    padding: 9px 13px 8px;
+    border: 1px solid light-dark(#decfae, oklch(0.545 0.045 85));
+    border-radius: 3px;
+    color: var(--color-ink);
+    background: light-dark(#fff9e6, oklch(0.280 0.035 87));
+    box-shadow: 1px 4px 5px #30230d28;
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .ticket-link::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 38%;
+    width: 49px;
+    height: 13px;
+    background: repeating-linear-gradient(92deg, #f3c347b8 0 3px, #edb23eae 3px 4px);
+    transform: rotate(4deg);
+    pointer-events: none;
+  }
+  .ticket-title { @apply h-display text-lg font-[850] leading-[1.15]; }
+  .ticket-details time, .ticket-details span { white-space: nowrap; }
+  .ticket-action {
+    @apply mt-1 inline-block font-[850] underline underline-offset-[3px];
+  }
+  .ticket-link:hover .ticket-action, .ticket-link:focus-visible .ticket-action { color: var(--color-gold-dark); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .ticket-action { transition: color var(--hover-timing); }
+  }
+  .ticket-link:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  @container (max-width: 26rem) {
+    .ticket { top: -29px; right: .45rem; width: min(210px, calc(100% - 8.65rem)); }
+    .ticket-link { padding: .5rem; }
+    .ticket-title { font-size: 1rem; }
+    .ticket-location { @apply sr-only; }
+  }
+
+  @media (width < 48rem) {
+    .ticket { position: static; width: auto; margin: 0 0.6rem 0.6rem; transform: none; }
+    .ticket-link { @apply grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 rounded-lg px-2.5 py-1.5; }
+    .ticket-link::before { display: none; }
+    .ticket-title { @apply text-base; }
+    .ticket-details { @apply text-pretty; }
+    .ticket-details span { white-space: normal; }
+    .ticket-location { @apply sr-only; }
+    .ticket-action { @apply col-start-2 row-span-2 row-start-1 mt-0; }
+  }
+</style>
+
+<script>
+  import { gilbertDate } from '../data/gatherings';
+  const signup = document.querySelector<HTMLElement>('[data-pastors-through]');
+  if (signup?.dataset.pastorsThrough && signup.dataset.pastorsThrough < gilbertDate()) {
+    signup.hidden = true;
+  }
+</script>

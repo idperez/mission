@@ -1,0 +1,68 @@
+---
+import { church } from '../data/church';
+import CommunityCard from './CommunityCard.astro';
+
+const connections = [
+  {
+    title: 'Small groups',
+    detail: 'Find a group by day, interest, or childcare availability.',
+    label: 'Find a group',
+    href: church.links.groups,
+    photo: '/images/connect/groups-400.webp',
+    largePhoto: '/images/connect/groups-800.webp',
+  },
+  {
+    title: 'MISSION Kids',
+    detail: 'Weekend programs for birth through sixth grade.',
+    label: 'Explore kids',
+    href: church.links.kids,
+    photo: '/images/connect/kids-400.webp',
+    largePhoto: '/images/connect/kids-800.webp',
+  },
+  {
+    title: 'Anthem Youth',
+    detail: 'Sunday gatherings for grades 7–12.',
+    label: 'Explore youth',
+    href: church.links.youth,
+    photo: '/images/youth.webp',
+  },
+  {
+    title: 'Serving',
+    detail: 'Get to know the teams that serve on campus and in Gilbert.',
+    label: 'Find a team',
+    href: church.links.volunteer,
+    photo: '/images/connect/serve-400.webp',
+    largePhoto: '/images/connect/serve-800.webp',
+  },
+  {
+    title: 'Care & prayer',
+    detail: 'Find care groups, local resources, and ways to ask for support.',
+    label: 'Find support',
+    href: church.links.care,
+    photo: '/images/care.webp',
+  },
+];
+---
+
+<section id="connect" aria-labelledby="connect-heading" tabindex="-1" class="min-w-0 scroll-mt-5">
+  <h2 id="connect-heading" class="h-display mb-6 text-[clamp(2rem,3.3vw,3rem)] leading-[1.06]">Get connected</h2>
+  <ul class="grid grid-cols-2 gap-3.5 sm:gap-4 [--community-card-tint:var(--color-olive-soft)]" role="list" data-featured-first>
+    {connections.map(({ title, detail, label, href, photo, largePhoto }) => (
+      <li class="min-w-0 first:col-span-2">
+        <CommunityCard
+          href={href}
+          title={title}
+          description={detail}
+          action={label}
+          image={{
+            src: photo,
+            srcset: largePhoto && `${photo} 400w, ${largePhoto} 800w`,
+            sizes: largePhoto && 'auto, (min-width: 1024px) 40vw, 80vw',
+            width: largePhoto ? 400 : 640,
+            height: largePhoto ? 225 : 400,
+          }}
+        />
+      </li>
+    ))}
+  </ul>
+</section>

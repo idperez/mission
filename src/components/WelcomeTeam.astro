@@ -1,0 +1,376 @@
+---
+import { church } from '../data/church';
+import PastorsInvitation from './PastorsInvitation.astro';
+import StaffNoteCopy from './StaffNoteCopy.astro';
+
+const welcomeTeam = [
+  {
+    image: 'katie',
+    firstName: 'Katie',
+    name: 'Katie Sutherland',
+    role: 'Hospitality Coordinator',
+    profile: 'Katie coordinates hospitality. The welcome team can show you around and help you find a seat.',
+    question: 'Where do I go?',
+    description: 'Look for guest parking and the “New Here? Start Here” tent when you arrive.',
+    label: 'See where to go',
+    href: church.links.visit,
+  },
+  {
+    image: 'tj',
+    firstName: 'TJ',
+    name: 'TJ Brooks',
+    role: 'NextGen Pastor',
+    profile: 'TJ leads NextGen, which serves kids and students at MISSION.',
+    question: 'Bringing kids?',
+    description: 'From birth through sixth grade, kids have their own programs at every regular weekend service.',
+    label: 'Explore MISSION Kids',
+    href: church.links.kids,
+  },
+  {
+    image: 'alma',
+    firstName: 'Alma',
+    name: 'Alma Encinas-Klechak',
+    role: 'Created Kids Coordinator',
+    profile: 'Alma coordinates Created Kids and can talk through your child’s needs before you arrive.',
+    question: 'Need extra support?',
+    description: 'Created Kids helps families plan for accommodations and extra support before a first visit.',
+    label: 'Explore Created Kids',
+    href: church.links.createdKids,
+  },
+  {
+    image: 'kevin',
+    firstName: 'Kevin',
+    name: 'Kevin Rhineheimer',
+    role: 'Lead Executive Pastor',
+    profile: 'Kevin serves as MISSION’s Lead Executive Pastor in Gilbert.',
+    question: 'What kind of church is MISSION?',
+    description: 'Get to know the beliefs that guide MISSION and how the church got its start in the East Valley.',
+    label: 'Explore our story and beliefs',
+    href: church.links.about,
+  },
+  {
+    image: 'landon',
+    firstName: 'Landon',
+    name: 'Landon MacDonald',
+    role: 'Lead Teaching Pastor',
+    profile: 'Landon serves as MISSION’s Lead Teaching Pastor. His Names of God series explores how Scripture describes God.',
+    question: 'What’s the teaching like?',
+    description: 'Spend a Sunday in Scripture with Pastor Landon. You can listen to a message before your first visit.',
+    label: 'Explore weekend messages',
+    href: church.links.messages,
+  },
+];
+---
+
+<section id="meet-the-team" tabindex="-1" aria-labelledby="team-heading" class="container-x mb-10 scroll-mt-5 md:mb-22">
+  <div class="team-header grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-6">
+    <div>
+      <p class="eyebrow">Your first visit</p>
+      <h2 id="team-heading" class="h-section mt-2 max-w-[38rem]">Meet the people who’ll <span class="team-heading-mark">welcome you<svg viewBox="0 0 175 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M3 10C35 4 91 3 140 5 158 6 168 8 172 9M31 15c32-4 80-5 126-3" />
+      </svg></span></h2>
+    </div>
+    <a href={church.links.staff} class="link text-sm">Meet all our staff <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="mt-5 grid gap-3 md:mt-8 md:grid-cols-6 md:gap-x-6 md:gap-y-8 lg:mt-9 lg:gap-x-7 lg:gap-y-9">
+    {welcomeTeam.map(({ image, firstName, name, role, profile, question, description, label, href }) => (
+      <article class="welcome-note" data-topic={image}
+        id={image === 'kevin' ? 'meet-the-pastors' : undefined}
+        tabindex={image === 'kevin' ? -1 : undefined}>
+        <div class="note-doodle" aria-hidden="true">
+          {(image === 'katie' || image === 'kevin') && (
+            <svg viewBox="0 0 86 58" fill="none">
+              <path d="M82 9C68 3 46 8 44 20c-3 12 17 13 20 3 3-11-13-17-28-9-13 7-21 19-27 33m1-13-3 15 14-5" />
+            </svg>
+          )}
+          {(image === 'tj' || image === 'landon') && (
+            <svg viewBox="0 0 86 58" fill="none">
+              <path d="M42 6c3 15 5 20 18 23-13 3-16 8-18 22-3-14-6-19-19-22C36 26 39 21 42 6ZM71 8l1 11m5-5-11 1M14 30l-8 3m13 7-5 7" />
+            </svg>
+          )}
+          {image === 'alma' && (
+            <svg viewBox="0 0 86 58" fill="none">
+              <path d="M8 35c9-13 16-15 23-4s14 11 22-1 15-13 24-1M18 47c8-12 15-13 22-3 6 8 13 8 21-2" />
+            </svg>
+          )}
+        </div>
+
+        <details class="profile" data-staff-profile>
+          <summary class="profile-trigger">
+            <span class="portrait">
+              <img
+                src={`/images/staff/${image}-360.webp`}
+                width="360"
+                height="360"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span class="profile-tag">
+              <span class="profile-label">
+                <span class="hidden md:inline" aria-hidden="true">{firstName}</span>
+                <span class="md:sr-only">{name}</span>
+                <span class="profile-role md:hidden">{role}</span>
+              </span>
+              <span class="profile-icon" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <div class="profile-disclosure">
+            <div class="profile-panel">
+              <div class="profile-identity">
+                <p class="h-display text-xl leading-tight">{name}</p>
+                <p class="mt-1 text-xs font-extrabold text-gold-dark">{role}</p>
+              </div>
+              <p class="profile-bio mt-2 text-sm leading-relaxed text-muted">{profile}</p>
+            </div>
+            <StaffNoteCopy class="flex md:hidden" {question} {description} {label} {href} />
+          </div>
+        </details>
+
+        <StaffNoteCopy class="hidden md:flex" {question} {description} {label} {href} />
+        {image === 'landon' && <PastorsInvitation />}
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+
+  .team-heading-mark {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+  }
+
+  .team-heading-mark svg {
+    position: absolute;
+    inset: auto -0.1em -0.19em;
+    z-index: -1;
+    width: calc(100% + 0.2em);
+    height: 0.4em;
+    color: var(--color-accent-mark);
+    stroke: currentColor;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  .welcome-note {
+    --paper-note: light-dark(#ffe08a, oklch(0.345 0.058 85));
+    --sticker-edge: #cf941b;
+    --picture-angle: -7deg;
+    --tag-angle: 4deg;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-top: 3.05rem;
+    padding: 4.65rem 1.35rem 1.15rem;
+    border: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
+    border-radius: 1.35rem;
+    background-color: var(--paper-note);
+    box-shadow: 0 4px color-mix(in oklch, var(--color-ink) 11%, transparent);
+  }
+
+  .welcome-note[data-topic="tj"] {
+    --paper-note: light-dark(#ffddcc, oklch(0.335 0.052 48));
+    --sticker-edge: #e48b68;
+    --picture-angle: 7deg;
+    --tag-angle: -5deg;
+  }
+
+  .welcome-note[data-topic="alma"] {
+    --paper-note: light-dark(#e8e0f3, oklch(0.345 0.049 305));
+    --sticker-edge: #a288c3;
+    --picture-angle: -5deg;
+    --tag-angle: 3deg;
+  }
+
+  .welcome-note[data-topic="kevin"] {
+    --paper-note: light-dark(#deebd6, oklch(0.335 0.042 133));
+    --sticker-edge: #87a870;
+    scroll-margin-top: 4.75rem;
+  }
+
+  .welcome-note[data-topic="landon"] {
+    --paper-note: light-dark(#dceaf4, oklch(0.340 0.050 239));
+    --sticker-edge: #7ea1ba;
+    --picture-angle: 5deg;
+    --tag-angle: -3deg;
+  }
+
+  @media (min-width: 48rem) {
+    .welcome-note { grid-column: span 2; }
+    .welcome-note:is([data-topic="kevin"], [data-topic="landon"]) { grid-column: span 3; }
+  }
+
+  .welcome-note:has(.profile[open]) { z-index: 2; }
+
+  .note-doodle {
+    position: absolute;
+    top: -1.05rem;
+    right: 0.75rem;
+    width: clamp(3rem, 6vw, 5.4rem);
+    color: var(--color-ink);
+    pointer-events: none;
+  }
+
+  .welcome-note:has([data-pastors-through]:not([hidden])) .note-doodle { display: none; }
+
+  .note-doodle svg {
+    width: 100%;
+    stroke: currentColor;
+    stroke-width: 2.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .profile {
+    position: absolute;
+    z-index: 1;
+    top: -3.15rem;
+    left: 1.25rem;
+    width: max-content;
+    max-width: calc(100% - 2.5rem);
+  }
+
+  .profile-trigger {
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    align-items: flex-end;
+    padding-right: 0.15rem;
+    padding-bottom: 0.2rem;
+    touch-action: manipulation;
+  }
+
+  .portrait {
+    z-index: 1;
+    display: block;
+    width: clamp(5.75rem, 8.25vw, 7.3rem);
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 4px solid var(--color-shell);
+    border-radius: 50%;
+    background-color: var(--color-shell);
+    box-shadow: 0 0 0 1px var(--color-ink), 4px 4px var(--sticker-edge);
+    transform: rotate(var(--picture-angle));
+  }
+
+  .portrait img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+  .profile-tag {
+    @apply font-display text-base font-extrabold;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.25rem;
+    margin: 0 0 0.55rem -0.25rem;
+    padding: 0.15rem 0.6rem 0.15rem 0.8rem;
+    border: 1px solid var(--color-ink);
+    background: var(--color-shell);
+    color: var(--color-ink);
+    transform: rotate(var(--tag-angle));
+  }
+
+  .profile-icon { position: relative; display: inline-block; width: 0.65rem; height: 0.65rem; }
+  .profile-icon::before, .profile-icon::after {
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: currentColor;
+    content: "";
+  }
+  .profile-icon::after { transform: rotate(90deg); }
+  .profile[open]:not([data-collapsing]) .profile-icon::after { visibility: hidden; }
+
+  .profile-panel {
+    position: absolute;
+    transform-origin: top left;
+    top: calc(100% - 0.15rem);
+    left: 0;
+    width: min(16rem, var(--profile-max-width, 100vw));
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 0.95rem;
+    background-color: var(--color-shell);
+    box-shadow: 4px 4px var(--color-ink);
+  }
+
+  .welcome-note { container-type: inline-size; }
+  @media (min-width: 48rem) {
+    @container (max-width: 26rem) {
+      .welcome-note:has([data-pastors-through]:not([hidden])) .profile-tag {
+        position: absolute;
+        z-index: 2;
+        bottom: -1rem;
+        left: .25rem;
+        margin: 0;
+      }
+      .welcome-note:has([data-pastors-through]:not([hidden])) .profile-panel { top: calc(100% + 1rem); }
+    }
+  }
+  .profile-panel { --profile-max-width: calc(100cqw + 0.2rem); }
+
+  @media (width < 48rem) {
+    .team-header { @apply items-center gap-x-2 gap-y-1; }
+    .team-header > div { display: contents; }
+    .team-header .eyebrow { @apply col-start-1 row-start-1; }
+    .team-header > .link { @apply col-start-2 row-start-1; }
+    .team-header h2 { @apply col-span-full row-start-2 mt-0 text-[clamp(1.7rem,6.3vw,2.25rem)]; }
+
+    .welcome-note { margin: 0; padding: 0; border-radius: 0.9rem; }
+    .note-doodle { display: none; }
+    .profile { position: static; width: auto; max-width: none; }
+    .profile-trigger { @apply w-full items-center gap-2.5 px-2.5 py-2; }
+    .portrait { width: 2.75rem; border-width: 2px; box-shadow: 2px 2px var(--sticker-edge); }
+    .profile-tag {
+      @apply min-w-0 flex-1 justify-between gap-2 leading-tight;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      transform: none;
+    }
+    .profile-label { min-width: 0; }
+    .profile-role { @apply block font-sans text-xs font-bold leading-snug text-muted; }
+    .profile-icon { @apply mr-0.5 size-7 shrink-0 rounded-full bg-shell; }
+    .profile-icon::before, .profile-icon::after { inset-inline: 0.5rem; }
+    .profile-trigger:focus-visible { outline-offset: -3px; border-radius: 0.875rem; }
+
+    .profile-disclosure { display: flow-root; }
+    .profile-disclosure[data-animating] { overflow: clip; }
+    .profile-panel {
+      @apply static mx-3 w-auto rounded-none border-0 border-t border-ink/15 bg-transparent px-0 pt-2.5 pb-0;
+      box-shadow: none;
+    }
+    .profile-identity { display: none; }
+    .profile-bio { @apply mt-0; }
+  }
+
+  @media (min-width: 64rem) {
+    .welcome-note { padding: 5.1rem 1.65rem 1.3rem; }
+    .note-doodle { top: -1.35rem; right: 1.2rem; }
+    .profile { left: 1.5rem; top: -3.45rem; }
+  }
+
+  @media (min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .portrait, .profile-tag, .note-doodle {
+      transition: transform var(--hover-timing, var(--hover-exit));
+    }
+    .profile-trigger:hover .portrait, .profile[data-pointer-open] .portrait { transform: translateY(-5px) rotate(0); }
+    .profile-trigger:hover .profile-tag, .profile[data-pointer-open] .profile-tag { transform: translateY(-2px) rotate(0); }
+    .welcome-note:has(.profile-trigger:hover) .note-doodle,
+    .welcome-note:has(.profile[data-pointer-open]) .note-doodle {
+      --hover-timing: var(--hover-enter);
+      transform: rotate(-10deg) translateY(-4px);
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/staffProfiles';
+</script>

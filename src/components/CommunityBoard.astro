@@ -1,0 +1,66 @@
+---
+import { church } from '../data/church';
+import { gatherings, gilbertDate, lastFeaturedDay } from '../data/gatherings';
+import CommunityCard from './CommunityCard.astro';
+import ConnectCards from './ConnectCards.astro';
+
+const today = gilbertDate();
+const upcoming = gatherings.filter(event => lastFeaturedDay(event) >= today)
+  .sort((a, b) => a.start.localeCompare(b.start));
+
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+});
+---
+
+<div class="container-x grid items-start gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-12">
+  <section id="events" aria-labelledby="events-heading" tabindex="-1" class="min-w-0 scroll-mt-5">
+    <h2 id="events-heading" class="h-display mb-6 text-[clamp(2rem,3.3vw,3rem)] leading-[1.06]">Coming up at MISSION</h2>
+    <ul class="gatherings grid gap-3.5 sm:gap-4 [--community-card-tint:var(--color-wash)]" role="list" data-gatherings data-featured-first>
+      {upcoming.map(event => {
+        const start = new Date(event.start + 'T12:00:00Z');
+        const dateLabel = event.end
+          ? dateFormat.formatRange(start, new Date(event.end + 'T12:00:00Z'))
+          : dateFormat.format(start);
+        const image = '/images/events/' + event.artwork;
+
+        return (
+          <li data-through={lastFeaturedDay(event)}>
+            <CommunityCard
+              href={church.links.events + '/events/' + event.registration}
+              title={event.title}
+              description={event.details}
+              action={event.action}
+              layout="row"
+              image={{
+                src: image + '-360.webp',
+                srcset: `${image}-360.webp 360w, ${image}-720.webp 720w`,
+                sizes: 'auto, (min-width: 1280px) 560px, (min-width: 1024px) 45vw, calc(100vw - 60px)',
+                width: 720,
+                height: 405,
+              }}
+            >
+              <Fragment slot="date">{event.end ? dateLabel : <time datetime={event.start}>{dateLabel}</time>}</Fragment>
+              <Fragment slot="note">{event.description}</Fragment>
+            </CommunityCard>
+          </li>
+        );
+      })}
+    </ul>
+    <a class="link mt-3 text-sm" href={church.links.events}>See all events <span aria-hidden="true">↗</span></a>
+  </section>
+  <ConnectCards />
+</div>
+
+<style>
+  .gatherings > li:nth-child(n + 4) { display: none; }
+</style>
+
+<script>
+  import { gilbertDate } from '../data/gatherings';
+  // The static page can outlive the build date. Promote the next event on each visit.
+  const today = gilbertDate();
+  for (const row of document.querySelectorAll<HTMLElement>('[data-gatherings] > [data-through]')) {
+    if (row.dataset.through && row.dataset.through < today) row.remove();
+  }
+</script>

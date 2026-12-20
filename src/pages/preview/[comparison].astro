@@ -1,0 +1,106 @@
+---
+import '../../styles/global.css';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV
+    ? ['gradients', 'dark-accents', 'light-sage', 'featured-message', 'message-backgrounds'].map(comparison => ({ params: { comparison } }))
+    : [];
+}
+
+const comparison = Astro.params.comparison;
+const previewTheme = comparison === 'light-sage' ? 'light' : comparison === 'dark-accents' ? 'dark' : undefined;
+const compareMessages = comparison === 'featured-message';
+const compareBands = comparison === 'message-backgrounds';
+const title = compareBands ? 'Sunday journal backgrounds' : compareMessages ? 'Featured message layouts' : previewTheme === 'light' ? 'Light mode sage accents' : previewTheme === 'dark' ? 'Dark mode accents' : 'Homepage gradients';
+const versions: { name: string; start?: string; end?: string; accent?: string; layout?: string; theme?: string }[] = compareBands ? [
+  { name: 'Light mode', theme: 'light' },
+  { name: 'Dark mode', theme: 'dark' },
+] : compareMessages ? [
+  { name: 'Screening room', layout: 'screening' },
+  { name: 'Sunday journal', layout: 'journal' },
+  { name: 'Compact feature', layout: 'compact' },
+] : previewTheme === 'light' ? [
+  { name: 'Pale sage', accent: '#c2cfb8' },
+  { name: 'Muted sage', accent: '#a5b59b' },
+  { name: 'Deep sage', accent: '#859c78' },
+] : previewTheme === 'dark' ? [
+  { name: 'Soft sage', accent: '#b6cda9' },
+  { name: 'Desert sky', accent: '#97c5e5' },
+  { name: 'Apricot', accent: '#eab499' },
+] : [
+  { name: 'Sand & peach' },
+  { name: 'Sand & sage', end: 'light-dark(#e3ebdc, #212b22)' },
+  { name: 'Sage & peach', start: 'light-dark(#c8d7c0, #243426)' },
+];
+---
+
+<!doctype html>
+<html lang="en" data-theme={previewTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | MISSION</title>
+  </head>
+  <body class="p-4">
+    <h1 class="h-display mb-3 text-2xl">{title}</h1>
+    {previewTheme && <div class="mb-4 flex flex-wrap gap-2" role="group" aria-label="Compare a homepage section">
+      <button class="btn-outline" data-section="#welcome-heading">Hero</button>
+      <button class="btn-outline" data-section="#welcome-video">Video frame</button>
+      <button class="btn-outline" data-section="#team-heading">Welcome team</button>
+      <button class="btn-outline" data-section=".card-action">Card arrows</button>
+    </div>}
+    <div class="comparison" style={compareBands ? '--columns: 2' : undefined}>
+      {versions.map(({ name, start, end, accent, layout, theme }) => (
+        <section>
+          <h2 class="mb-2 font-bold">{name}</h2>
+          <iframe src={layout || compareBands ? '/#messages' : '/'} title={name + ' homepage preview'} data-start={start} data-end={end} data-accent={accent} data-preview-theme={theme ?? previewTheme} data-layout={layout}
+            class="block w-full rounded-xl border border-edge bg-paper"></iframe>
+        </section>
+      ))}
+    </div>
+    <script>
+      import messageStyles from '../../styles/preview-message.css?inline';
+      const frames = document.querySelectorAll<HTMLIFrameElement>('.comparison iframe');
+      for (const frame of frames) {
+        function applyPreview() {
+          const doc = frame.contentDocument;
+          if (!doc) return;
+          const style = doc.documentElement.style;
+          const message = doc.querySelector<HTMLElement>('#messages');
+          if (message && frame.dataset.layout && message.dataset.layout !== frame.dataset.layout) {
+            const sheet = doc.createElement('style');
+            sheet.textContent = messageStyles;
+            doc.head.append(sheet);
+            message.dataset.layout = frame.dataset.layout;
+            frame.contentWindow?.scrollBy(0, message.getBoundingClientRect().top);
+          }
+          if (frame.dataset.previewTheme) {
+            doc.querySelector<HTMLElement>('[data-theme-toggle]')?.setAttribute('hidden', '');
+          }
+          if (frame.dataset.start) style?.setProperty('--color-wash', frame.dataset.start);
+          if (frame.dataset.end) style?.setProperty('--color-wash-end', frame.dataset.end);
+        }
+        frame.addEventListener('load', applyPreview);
+        applyPreview();
+      }
+      for (const button of document.querySelectorAll<HTMLButtonElement>('[data-section]')) {
+        button.addEventListener('click', () => {
+          for (const frame of frames) {
+            const target = frame.contentDocument?.querySelector(button.dataset.section!);
+            if (target) frame.contentWindow?.scrollBy(0, target.getBoundingClientRect().top - 24);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .comparison {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 3), minmax(20rem, 1fr));
+    gap: .75rem;
+    overflow-x: auto;
+  }
+  iframe { height: 80dvh; }
+</style>

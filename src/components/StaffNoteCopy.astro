@@ -1,0 +1,17 @@
+---
+interface Props {
+  question: string;
+  description: string;
+  label: string;
+  href: string;
+  class: string;
+}
+
+const { question, description, label, href, class: className } = Astro.props;
+---
+
+<div class:list={[className, 'flex-1 flex-col max-md:px-3 max-md:pt-3 max-md:pb-1']}>
+  <h3 class="h-display text-[1.8rem] leading-[1.06] max-md:text-lg md:text-[2rem]">{question}</h3>
+  <p class="mt-1 flex-1 text-pretty text-sm leading-relaxed text-muted md:mt-3 md:max-w-[31ch] md:text-base">{description}</p>
+  <a href={href} class="link self-start text-sm md:mt-3">{label} <span aria-hidden="true">↗</span></a>
+</div>

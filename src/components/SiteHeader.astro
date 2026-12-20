@@ -1,0 +1,91 @@
+---
+import { church } from '../data/church';
+
+const navigation = [
+  { label: 'Plan a visit', href: '#visit' },
+  { label: 'Messages', href: '#messages' },
+  { label: 'Events', href: '#events' },
+  { label: 'Get connected', href: '#connect' },
+  { label: 'About', href: church.links.about },
+];
+---
+
+<a href="#main" class="sr-only z-50 rounded-full bg-night px-5 py-3 font-bold text-on-night focus:not-sr-only focus:absolute focus:top-2 focus:left-2">
+  Skip to content
+</a>
+<div class="bg-night text-on-night">
+  <div class="container-x flex min-h-10 flex-wrap items-center justify-center gap-x-6 text-center text-[13px] sm:justify-between">
+    <p class="flex items-center gap-2 py-2 font-bold">
+      <span class="size-1.5 shrink-0 rounded-full bg-on-night" aria-hidden="true"></span>
+      Sat {church.schedule[0].times} · Sun {church.schedule[1].times}
+    </p>
+    <a href={church.directions} class="hidden min-h-10 items-center underline decoration-transparent underline-offset-4 hover:decoration-current sm:inline-flex">{church.street}, Gilbert</a>
+  </div>
+</div>
+<header class="border-b border-ink/15 bg-wash">
+  <div class="container-x relative flex min-h-18 flex-wrap items-center justify-between gap-x-3 lg:min-h-20 lg:gap-x-4">
+    <a href="/" class="inline-flex min-h-12 items-center" aria-label={church.name + ' home'}>
+      <img src="/images/mission-wordmark.png" width="199" height="40" alt="" data-hover-icon class="h-auto w-28 [filter:var(--wordmark-filter,none)] min-[375px]:w-[9.5rem] sm:w-[11rem]" />
+    </a>
+    <nav class="hidden lg:block" aria-label="Main">
+      <ul class="flex items-center gap-1">
+        {navigation.map(({ label, href }) => (
+          <li><a href={href} class="nav-link">{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <details id="mobile-menu" class="group lg:hidden">
+        <summary class="btn-outline min-h-11 gap-2 px-3 sm:px-4">
+          Menu
+          <span class="grid w-[1em] place-items-center text-lg leading-none" aria-hidden="true">
+            <span class="col-start-1 row-start-1 group-open:invisible">≡</span>
+            <span class="invisible col-start-1 row-start-1 group-open:visible">×</span>
+          </span>
+        </summary>
+        <nav aria-label="Mobile" class="absolute inset-x-0 top-full z-20 max-h-[70svh] overflow-y-auto border-y border-line bg-paper px-5 py-4 shadow-soft sm:px-8">
+          <ul>
+            {[...navigation, { label: 'Get help', href: church.links.care }].map(({ label, href }) => (
+              <li>
+                <a href={href} class="flex min-h-12 items-center justify-between gap-3 border-b border-line px-2 py-2 font-bold hover:bg-sand">
+                  {label}<span aria-hidden="true">{href.startsWith('#') ? '↓' : '↗'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+      <a href={church.links.give} class="btn-primary min-h-11 px-3 sm:px-5">Give</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('#mobile-menu');
+  const trigger = menu?.querySelector('summary');
+
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      trigger?.focus();
+    }
+  });
+
+  menu?.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a');
+    if (!link) return;
+
+    menu.open = false;
+    const href = link.getAttribute('href');
+    if (href?.startsWith('#')) {
+      document.getElementById(href.slice(1))?.focus({ preventScroll: true });
+    }
+  });
+
+  document.addEventListener('focusin', (event) => {
+    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
+      menu.open = false;
+    }
+  });
+</script>

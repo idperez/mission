@@ -1,0 +1,133 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props {
+  href: string;
+  title: string;
+  description: string;
+  action: string;
+  image: Pick<HTMLAttributes<'img'>, 'srcset' | 'sizes' | 'width' | 'height'> & { src: string };
+  layout?: 'stack' | 'row';
+}
+
+const { href, title, description, action, image, layout = 'stack' } = Astro.props;
+---
+
+<a href={href} class:list={['community-card', { 'community-card--row': layout === 'row' }]}>
+  <div class="card-image">
+    <img {...image} alt="" loading="lazy" decoding="async" data-hover-image />
+  </div>
+  <div class="card-copy">
+    {Astro.slots.has('date') && <p class="card-date"><slot name="date" /></p>}
+    <h3>{title}</h3>
+    <p class="card-description">{description}</p>
+    {Astro.slots.has('note') && <p class="card-note"><slot name="note" /></p>}
+    <span class="card-action">
+      <span>{action}</span>
+      <span class="card-arrow" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 15 15 5M7 5h8v8" />
+        </svg>
+      </span>
+    </span>
+  </div>
+</a>
+
+<style>
+  @reference "../styles/global.css";
+
+  .community-card {
+    --card-radius: 1.125rem;
+    --card-inset: 0.5rem;
+    --card-surface: color-mix(in oklab, var(--color-shell) 72%, var(--color-card));
+    --card-tint: var(--community-card-tint, var(--color-sand));
+    @apply flex h-full min-w-0 flex-col text-ink;
+    padding: var(--card-inset);
+    border-radius: var(--card-radius);
+    background: var(--card-surface);
+    box-shadow: var(--shadow-community-card);
+  }
+
+  .community-card:is(:hover, :focus-visible) {
+    box-shadow: var(--shadow-community-card-hover);
+  }
+
+  .card-image {
+    @apply relative aspect-video overflow-hidden bg-sand;
+    border-radius: calc(var(--card-radius) - var(--card-inset));
+  }
+
+  .card-image::after {
+    @apply pointer-events-none absolute inset-0 rounded-[inherit];
+    content: '';
+    box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+  }
+
+  .card-image img { @apply block size-full object-cover; }
+  .card-copy { @apply flex min-w-0 flex-1 flex-col items-start px-1.5 pt-3 pb-1 sm:px-2.5 sm:pt-3.5 sm:pb-1.5; }
+  .card-copy h3 { @apply h-display text-xl leading-[1.06] sm:text-[1.45rem]; }
+  .card-date { @apply mb-1 text-xs font-extrabold leading-snug text-gold-dark sm:text-sm; }
+  .card-description, .card-note { @apply mt-1.5 max-w-[48ch] text-pretty text-sm leading-snug text-muted; }
+  .card-note { display: none; }
+
+  .card-action {
+    @apply mt-auto flex w-full items-center justify-between gap-1.5 pt-2.5 text-sm font-extrabold leading-tight;
+  }
+
+  .card-action > span:first-child {
+    @apply underline underline-offset-[0.28em];
+    text-decoration-color: var(--color-accent-mark, var(--color-edge));
+  }
+
+  .card-arrow {
+    @apply grid size-7 shrink-0 place-items-center rounded-full sm:size-8;
+    background-color: light-dark(color-mix(in oklab, var(--card-tint) 36%, var(--color-sand)), var(--color-gold));
+    color: light-dark(var(--color-ink), var(--color-on-gold));
+  }
+
+  .community-card:is(:hover, :focus-visible) .card-action > span:first-child {
+    @apply decoration-current;
+  }
+
+  .community-card:is(:hover, :focus-visible) .card-arrow {
+    background-color: light-dark(var(--color-gold), var(--color-gold-hover));
+    color: var(--color-on-gold);
+  }
+
+  .community-card--row {
+    @apply grid grid-cols-[minmax(5rem,28%)_minmax(0,1fr)] items-center gap-1.5 sm:gap-3;
+  }
+
+  .community-card--row .card-copy { @apply py-1 sm:py-1.5; }
+  .community-card--row .card-action { @apply pt-1.5; }
+
+  :global([data-featured-first] > li:first-child) > .community-card {
+    --card-radius: 1.5rem;
+    --card-inset: 0.625rem;
+    @apply flex items-stretch;
+    gap: 0;
+    background: linear-gradient(165deg in oklab,
+      color-mix(in oklab, var(--card-tint) 38%, var(--card-surface)),
+      var(--card-surface) 76%);
+  }
+
+  :global([data-featured-first] > li:first-child) > .community-card .card-copy {
+    @apply px-3 pt-4 pb-2.5 sm:px-4 sm:pt-5;
+  }
+
+  :global([data-featured-first] > li:first-child) > .community-card h3 {
+    @apply text-[clamp(1.85rem,3.15vw,2.7rem)];
+  }
+
+  :global([data-featured-first] > li:first-child) > .community-card :is(.card-description, .card-note) {
+    @apply block sm:text-base;
+  }
+
+  :global([data-featured-first] > li:first-child) > .community-card .card-action { @apply pt-3.5; }
+  :global([data-featured-first] > li:first-child) > .community-card .card-arrow { @apply size-9; }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .card-action > span:first-child { transition: text-decoration-color var(--hover-timing); }
+    .card-arrow { transition: background-color var(--hover-timing), color var(--hover-timing); }
+  }
+</style>

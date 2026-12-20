@@ -1,0 +1,294 @@
+---
+import { visitorQuestions } from '../data/askMission';
+import { church } from '../data/church';
+---
+
+<div class="ask-launcher">
+  <button type="button" popovertarget="ask-mission" class="btn-outline ask-trigger">
+    <span class="ask-icon" aria-hidden="true"></span>
+    Ask MISSION
+  </button>
+  <a href={church.links.contact} class="btn-outline ask-contact-fallback">Contact MISSION</a>
+</div>
+
+<section id="ask-mission" popover="auto" aria-labelledby="ask-mission-title" class="ask-panel">
+  <header class="ask-header">
+    <div class="ask-title">
+      <span class="ask-icon" aria-hidden="true"></span>
+      <h2 id="ask-mission-title" class="h-display text-2xl leading-tight" tabindex="-1" autofocus>Ask MISSION</h2>
+    </div>
+    <button type="button" popovertarget="ask-mission" popovertargetaction="hide" aria-label="Close Ask MISSION" class="ask-close">
+      <span aria-hidden="true">×</span>
+    </button>
+  </header>
+
+  <div class="ask-content">
+    <div class="ask-welcome">
+      <p class="h-display text-xl">Hi, glad you’re here.</p>
+      <p class="mt-1 text-sm leading-relaxed text-muted">Planning a first visit? I can help with service times, parking, and what to expect.</p>
+    </div>
+
+    <div class="ask-transcript" data-ask-transcript role="log" aria-label="Ask MISSION conversation" aria-relevant="additions"></div>
+
+    <div class="ask-questions" data-ask-faq>
+      {visitorQuestions.map(({ question, answer, links }) => (
+        <details name="ask-mission-questions">
+          <summary>
+            <span>{question}</span>
+            <span class="ask-question-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="ask-answer">
+            <p>{answer}</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-x-4">
+              {links.map(({ label, href }) => (
+                <a href={href} class="link text-sm">{label}<span aria-hidden="true">↗</span></a>
+              ))}
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+
+  <footer class="ask-footer">
+    <form data-ask-form hidden>
+      <p id="ask-suggested-topics" class="mb-1 text-xs font-extrabold text-muted">Suggested topics</p>
+      <div class="ask-topics" aria-labelledby="ask-suggested-topics" role="group">
+        {visitorQuestions.map(({ id, topic }) => (
+          <button type="button" data-ask-topic={id}>{topic}</button>
+        ))}
+      </div>
+      <div class="ask-composer">
+        <label for="ask-mission-question" class="sr-only">Your question</label>
+        <input id="ask-mission-question" name="question" placeholder="Type a question…" maxlength="240" autocomplete="off" enterkeyhint="send" required />
+        <button type="submit">Send</button>
+      </div>
+    </form>
+    <div class="ask-handoff">
+      <a href={church.phoneHref} class="link text-sm">Call {church.phone}</a>
+      <a href={church.links.contact} data-ask-contact class="link text-sm">Contact the church <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</section>
+
+<style>
+  @reference "../styles/global.css";
+
+  .ask-launcher {
+    position: fixed;
+    z-index: 15;
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .ask-trigger {
+    @apply hidden cursor-pointer shadow-lg;
+  }
+
+  .ask-launcher :is(.ask-trigger, .ask-contact-fallback) {
+    --ask-icon-fill: light-dark(var(--color-sand), var(--color-gold));
+    background-color: var(--ask-icon-fill);
+    border-color: light-dark(var(--color-edge), var(--color-gold));
+    color: light-dark(var(--color-ink), var(--color-on-gold));
+  }
+  .ask-launcher :is(.ask-trigger, .ask-contact-fallback):hover {
+    --ask-icon-fill: light-dark(var(--color-card), var(--color-gold-hover));
+    border-color: light-dark(var(--color-ink), var(--color-gold-hover));
+  }
+  .ask-launcher :focus-visible { outline-color: var(--color-ink); }
+
+  @supports selector(:popover-open) {
+    .ask-trigger { display: inline-flex; }
+    .ask-contact-fallback { display: none; }
+  }
+
+  .ask-panel {
+    display: none;
+    position: fixed;
+    inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
+    inset-block-end: calc(max(1rem, env(safe-area-inset-bottom)) + var(--ask-keyboard-inset, 0px));
+    width: min(24rem, calc(100vw - max(1rem, env(safe-area-inset-right)) - max(1rem, env(safe-area-inset-left))));
+    --ask-panel-height: min(36rem, calc(var(--ask-visible-height, 100dvh) - max(1rem, env(safe-area-inset-bottom)) - max(1rem, env(safe-area-inset-top))));
+    max-height: var(--ask-panel-height);
+    margin: 0;
+    overflow: hidden;
+    @apply rounded-[1.5rem] border border-ink/20 bg-shell text-ink shadow-2xl;
+  }
+
+  .ask-panel:popover-open { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .ask-panel[data-chat-ready] { height: var(--ask-panel-height); }
+
+  .ask-header {
+    @apply flex items-center justify-between gap-2 border-b border-line bg-sand px-4 py-2.5 sm:px-5;
+  }
+
+  .ask-title { @apply flex min-w-0 items-center gap-2.5; }
+  .ask-close {
+    @apply grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-2xl leading-none hover:bg-ink/10;
+  }
+
+  .ask-icon {
+    position: relative;
+    display: block;
+    width: 1.1rem;
+    height: 0.88rem;
+    flex-shrink: 0;
+    border: 1.5px solid currentColor;
+    border-radius: 0.36rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .ask-icon::after {
+    content: "";
+    position: absolute;
+    left: 0.15rem;
+    bottom: -0.22rem;
+    width: 0.36rem;
+    height: 0.35rem;
+    border-bottom: 1.5px solid currentColor;
+    border-left: 1.5px solid currentColor;
+    background: var(--ask-icon-fill, var(--color-sand));
+    transform: skewY(-33deg);
+  }
+
+  .ask-header { --ask-icon-fill: var(--color-sand); }
+
+  .ask-content {
+    @apply overflow-y-auto overscroll-contain px-4 py-4 sm:px-5;
+    scrollbar-width: thin;
+  }
+
+  .ask-welcome { @apply rounded-2xl rounded-tl-sm bg-sand px-4 py-3; }
+  .ask-questions { @apply mt-3 grid gap-2; }
+  .ask-questions summary {
+    @apply flex min-h-11 items-center justify-between gap-4 rounded-xl border border-edge bg-shell px-3 py-2 text-sm font-extrabold hover:bg-sand;
+  }
+
+  .ask-question-icon {
+    @apply relative size-3 shrink-0 text-gold-dark;
+  }
+
+  .ask-question-icon::before, .ask-question-icon::after {
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    background: currentColor;
+    content: "";
+  }
+
+  .ask-question-icon::after { transform: rotate(90deg); }
+  .ask-questions details[open] .ask-question-icon::after { visibility: hidden; }
+  .ask-questions details[open] summary { @apply border-gold-dark/25 bg-sand/55; }
+  .ask-answer { @apply mt-2 rounded-2xl rounded-tl-sm bg-sand px-3 py-2.5 text-sm leading-relaxed text-muted; }
+  .ask-footer { @apply border-t border-line bg-paper px-4 pt-3 pb-1 sm:px-5; }
+  .ask-handoff { @apply flex flex-wrap items-center gap-x-5; }
+  .ask-topics { @apply flex flex-wrap gap-1.5 pb-3; }
+  .ask-topics button {
+    @apply min-h-11 cursor-pointer rounded-full border border-edge bg-shell px-3 text-xs font-extrabold hover:border-gold-dark/40 hover:bg-sand;
+  }
+  .ask-panel[data-chat-compact] .ask-topics {
+    @apply flex-nowrap overflow-x-auto px-1;
+    scrollbar-width: thin;
+  }
+  .ask-panel[data-chat-compact] .ask-topics button { @apply shrink-0; }
+  .ask-composer { @apply flex min-w-0 gap-2; }
+  .ask-composer input {
+    @apply min-h-12 min-w-0 flex-1 rounded-full border border-edge bg-shell px-3.5 text-base text-ink placeholder:text-muted;
+  }
+  .ask-composer button { @apply btn min-h-12 cursor-pointer bg-ink px-4 text-shell hover:bg-ink/85; }
+
+  .ask-transcript :global(.ask-turn) { @apply mt-3 grid gap-2; }
+  .ask-transcript :global(.ask-visitor) {
+    @apply ml-5 max-w-[90%] justify-self-end rounded-2xl rounded-tr-sm bg-sand px-3.5 py-2.5 text-sm font-bold text-ink wrap-anywhere;
+  }
+  .ask-transcript :global(.ask-reply) {
+    @apply mr-5 justify-self-start rounded-2xl rounded-tl-sm bg-sand px-3.5 py-2.5 text-sm leading-relaxed text-muted;
+  }
+  .ask-transcript :global(.ask-reply-links) { @apply mt-1 flex flex-wrap gap-x-3; }
+</style>
+
+<script>
+  import { findVisitorAnswer, visitorQuestions } from '../data/askMission';
+
+  const panel = document.querySelector<HTMLElement>('#ask-mission');
+  const form = panel?.querySelector<HTMLFormElement>('[data-ask-form]');
+  const input = form?.querySelector<HTMLInputElement>('#ask-mission-question');
+  const content = panel?.querySelector<HTMLElement>('.ask-content');
+  const transcript = panel?.querySelector<HTMLElement>('[data-ask-transcript]');
+  const faq = panel?.querySelector<HTMLElement>('[data-ask-faq]');
+  const contact = panel?.querySelector<HTMLAnchorElement>('[data-ask-contact]');
+
+  if (panel && form && input && content && transcript && faq && contact) {
+    const viewport = window.visualViewport;
+    const fallback = {
+      answer: 'For that question, the church team is the best place to start. You can call or send a message below.',
+      links: [{ label: 'Contact the church', href: contact.href }],
+    };
+
+    const addTurn = (question: string, topic?: typeof visitorQuestions[number]) => {
+      const response = topic ?? findVisitorAnswer(question) ?? fallback;
+      const turn = document.createElement('div');
+      turn.className = 'ask-turn';
+
+      const visitor = document.createElement('p');
+      visitor.className = 'ask-visitor';
+      visitor.textContent = question;
+
+      const reply = document.createElement('div');
+      reply.className = 'ask-reply';
+      const answer = document.createElement('p');
+      answer.textContent = response.answer;
+      const links = document.createElement('div');
+      links.className = 'ask-reply-links';
+      for (const { label, href } of response.links) {
+        const link = document.createElement('a');
+        link.href = href;
+        link.className = 'link text-sm';
+        link.textContent = label;
+        links.append(link);
+      }
+      reply.append(answer, links);
+      turn.append(visitor, reply);
+      transcript.append(turn);
+
+      const turnBox = turn.getBoundingClientRect();
+      const contentBox = content.getBoundingClientRect();
+      content.scrollTop += Math.max(0, Math.min(
+        turnBox.top - contentBox.top - 12,
+        turnBox.bottom - contentBox.bottom + 12,
+      ));
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+      addTurn(question);
+      input.value = '';
+      input.focus({ preventScroll: true });
+    });
+
+    for (const button of form.querySelectorAll<HTMLButtonElement>('[data-ask-topic]')) {
+      button.addEventListener('click', () => {
+        const topic = visitorQuestions.find(topic => topic.id === button.dataset.askTopic);
+        if (topic) addTurn(topic.question, topic);
+      });
+    }
+
+    function fitVisibleViewport() {
+      if (!viewport || !panel?.matches(':popover-open')) return;
+      const keyboardInset = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
+      panel.style.setProperty('--ask-keyboard-inset', `${keyboardInset}px`);
+      panel.style.setProperty('--ask-visible-height', `${viewport.height}px`);
+      panel.toggleAttribute('data-chat-compact', viewport.height < 440);
+    }
+
+    panel.addEventListener('toggle', fitVisibleViewport);
+    viewport?.addEventListener('resize', fitVisibleViewport, { passive: true });
+    viewport?.addEventListener('scroll', fitVisibleViewport, { passive: true });
+
+    faq.hidden = true;
+    form.hidden = false;
+    panel.dataset.chatReady = '';
+  }
+</script>
