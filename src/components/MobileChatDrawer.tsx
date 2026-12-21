@@ -44,7 +44,7 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
   const sheet = useRef<HTMLDivElement>(null);
   // Vaul measures its portal container when the snap points change. Use the
   // visible viewport so the composer stays above the phone keyboard.
-  const stops = useMemo(() => [Math.round(height * .64) + 'px', Math.round(height * .96) + 'px'], [height]);
+  const stops = useMemo(() => [Math.round(height * .8) + 'px', Math.round(height * .96) + 'px'], [height]);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(() => {
       setHeight(layer.clientHeight);
@@ -54,8 +54,8 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
     return () => observer.disconnect();
   }, [host, layer]);
   useLayoutEffect(() => {
-    if (open) setExpanded(layer.clientHeight < 500);
-  }, [open, layer]);
+    if (open) setExpanded(false);
+  }, [open]);
 
   return <Drawer.Root open={open} onOpenChange={next => { if (!next) close(); }}
     container={layer} snapPoints={stops} activeSnapPoint={stops[expanded ? 1 : 0]}
@@ -120,12 +120,15 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
 }
 
 export function createChatDrawer(host: HTMLElement, panel: HTMLElement, launcher: HTMLElement, close: () => void) {
+  const frame = document.createElement('div');
+  frame.className = 'chat-drawer-frame';
   const layer = document.createElement('div');
   layer.className = 'chat-drawer-layer';
-  document.body.append(layer);
+  frame.append(layer);
+  document.body.append(frame);
   const root = createRoot(layer);
   return {
     setOpen(open: boolean) { root.render(<ChatSheet {...{ host, panel, launcher, close, layer, open }} />); },
-    destroy() { root.unmount(); layer.remove(); },
+    destroy() { root.unmount(); frame.remove(); },
   };
 }
