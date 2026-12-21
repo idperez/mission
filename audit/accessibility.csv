@@ -1,0 +1,59 @@
+﻿URL,Viewport width,axe rule,Flagged nodes,First matching selector prefix,First diagnostic
+https://missionaz.org/contact,390,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/contact,390,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/contact,390,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/find-community/care,390,button-name,1,.right-6,Element does not have inner text that is visible to screen readers
+https://missionaz.org/find-community/care,390,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/find-community/care,390,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/find-community/care,390,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/find-community/find-a-group,390,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/find-community/find-a-group,390,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/find-community/find-a-group,390,image-alt,6,.lg\:flex-row.lg\:items-center.pb-6:nth-child(1) > feature > a > .h-auto.aspect-,Element does not have an alt attribute
+https://missionaz.org/find-community/find-a-group,390,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/give,390,button-name,1,.right-6,Element does not have inner text that is visible to screen readers
+https://missionaz.org/give,390,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/give,390,frame-title,1,iframe,Element has no title attribute
+https://missionaz.org/give,390,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/give,390,image-alt,1,img,Element does not have an alt attribute
+https://missionaz.org/give,390,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/groups,1440,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/groups,1440,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/groups,1440,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/,1440,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/,1440,frame-title,1,.is-ready,Element has no title attribute
+https://missionaz.org/,1440,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/,1440,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/,390,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/,390,frame-title,1,.is-ready,Element has no title attribute
+https://missionaz.org/,390,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/,390,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/kids,390,button-name,1,.right-6,Element does not have inner text that is visible to screen readers
+https://missionaz.org/kids,390,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/kids,390,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/kids,390,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/messages,1440,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/messages,1440,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/messages,1440,image-alt,6,.md\:grid-cols-2 > a:nth-child(1) > feature > img,Element does not have an alt attribute
+https://missionaz.org/messages,1440,label-content-name-mismatch,15,.min-w-\,Text inside the element is not included in the accessible name
+https://missionaz.org/messages,1440,label,1,.border-l > .gap-6.flex-col.flex > div:nth-child(1) > .border.rounded-full.focus,Form element has explicit <label> that is hidden
+https://missionaz.org/messages,1440,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/messages,390,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/messages,390,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/messages,390,image-alt,6,.md\:grid-cols-2 > a:nth-child(1) > feature > img,Element does not have an alt attribute
+https://missionaz.org/messages,390,label-content-name-mismatch,15,.min-w-\,Text inside the element is not included in the accessible name
+https://missionaz.org/messages,390,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/visit,1440,button-name,1,.right-6,Element does not have inner text that is visible to screen readers
+https://missionaz.org/visit,1440,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/visit,1440,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/visit,1440,image-alt,1,img,Element does not have an alt attribute
+https://missionaz.org/visit,1440,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/visit,390,button-name,1,.right-6,Element does not have inner text that is visible to screen readers
+https://missionaz.org/visit,390,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/visit,390,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/visit,390,image-alt,1,img,Element does not have an alt attribute
+https://missionaz.org/visit,390,link-name,2,.logo,Element is in tab order and does not have accessible text
+https://missionaz.org/youth,390,button-name,1,.right-6,Element does not have inner text that is visible to screen readers
+https://missionaz.org/youth,390,color-contrast,2,div,"Element has insufficient color contrast of 1.17 (foreground color: #0f172a, background color: #000000, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+https://missionaz.org/youth,390,html-lang-valid,1,html,Value of lang attribute not included in the list of valid languages
+https://missionaz.org/youth,390,image-alt,1,img,Element does not have an alt attribute
+https://missionaz.org/youth,390,link-name,2,.logo,Element is in tab order and does not have accessible text

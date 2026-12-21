@@ -2,37 +2,46 @@
 import { church } from '../data/church';
 ---
 
-<section id="visit" tabindex="-1" aria-labelledby="visit-heading" class="container-x scroll-mt-5 py-5 sm:py-9">
+<section id="visit" tabindex="-1" aria-labelledby="visit-heading" class="container-x scroll-mt-5 py-4 sm:py-9">
   <div class="weekend-banner">
     <div>
-      <h2 id="visit-heading" class="h-display text-2xl leading-tight sm:text-[1.75rem]">Join us this weekend</h2>
+      <h2 id="visit-heading" class="h-display text-[1.375rem] leading-tight sm:text-[1.75rem]">Join us this weekend</h2>
       <div data-countdown class="invisible mt-1 flex flex-wrap items-baseline gap-x-1.5 text-[0.8125rem] leading-5 text-muted sm:mt-2 sm:grid sm:text-sm">
-        <p class="font-bold"><span class="sm:hidden">Next service</span><span class="hidden sm:inline">Next regular weekend service</span></p>
-        <time data-service-start class="min-h-5 tabular-nums"></time>
-        <p class="flex min-h-5 basis-full items-center gap-2">
+        <p class="font-bold max-sm:sr-only">Next regular weekend service</p>
+        <time data-service-start class="min-h-5 tabular-nums"><span data-service-label></span><span data-service-zone class="max-sm:sr-only"></span></time>
+        <p class="flex min-h-5 items-center gap-1.5 sm:gap-2">
           <span aria-hidden="true" class="size-1.5 rounded-full bg-gold-dark/70"></span>
-          <span role="timer" aria-label="Time until the next weekend service" class="tabular-nums"></span>
+          <span role="timer" aria-label="Time until the next weekend service" class="tabular-nums">
+            <span data-timer-compact class="sm:hidden"></span>
+            <span data-timer-full class="hidden sm:inline"></span>
+          </span>
         </p>
       </div>
     </div>
     <div class="weekend-info">
       <div>
-        <h3 class="text-sm font-extrabold">Service times</h3>
-        <dl class="mt-1 grid text-sm text-muted">
+        <h3 class="text-sm font-extrabold max-sm:sr-only">Service times</h3>
+        <dl class="flex flex-wrap gap-x-3 gap-y-1 text-[0.8125rem] text-muted sm:mt-1 sm:grid sm:gap-0 sm:text-sm">
           {church.schedule.map(({ day, times }) => (
-            <div class="flex flex-wrap gap-x-1.5">
-              <dt>{day}</dt><dd class="font-bold tabular-nums">{times}</dd>
+            <div class="flex flex-wrap gap-x-1 sm:gap-x-1.5">
+              <dt><span class="max-sm:sr-only">{day}</span><span aria-hidden="true" class="sm:hidden">{day.slice(0, 3)}</span></dt><dd class="font-bold tabular-nums">{times}</dd>
             </div>
           ))}
         </dl>
       </div>
-      <div>
+      <div class="hidden sm:block">
         <h3 class="text-sm font-extrabold">Gilbert campus</h3>
         <address class="mt-1 text-sm text-muted not-italic">{church.street}<br />{church.location}</address>
       </div>
       <div class="weekend-actions">
         <a id="first-visit-link" class="link" href={church.links.visit}><span>What to expect<span class="max-sm:sr-only"> on your first visit</span></span></a>
-        <a class="link" href={church.directions}>Get directions <span aria-hidden="true">↗</span></a>
+        <a class="link" href={church.directions}>
+          <span>
+            <span class="hidden sm:inline">Get directions</span>
+            <span class="sm:hidden"><span class="sr-only">Get directions to </span>{church.street}</span>
+            <span aria-hidden="true" class="ms-1">↗</span>
+          </span>
+        </a>
       </div>
     </div>
   </div>
@@ -67,13 +76,13 @@ import { church } from '../data/church';
 <style>
   @reference "../styles/global.css";
   .weekend-banner {
-    @apply grid items-center gap-2 rounded-2xl border border-edge bg-shell px-3 py-2.5 text-ink sm:gap-3 sm:px-6 sm:py-4 lg:grid-cols-[1fr_1.3fr] lg:gap-6;
+    @apply grid items-center gap-1.5 rounded-2xl border border-edge bg-shell px-3 pt-2.5 pb-1 text-ink sm:gap-3 sm:px-6 sm:py-4 lg:grid-cols-[1fr_1.3fr] lg:gap-6;
   }
   .weekend-info {
-    @apply grid grid-cols-2 gap-x-3 border-t border-line pt-2 sm:gap-x-6 sm:pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6;
+    @apply grid border-t border-line pt-1.5 sm:grid-cols-2 sm:gap-x-6 sm:pt-3 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6;
   }
   .weekend-actions {
-    @apply col-span-full grid grid-cols-subgrid items-start gap-x-3 sm:gap-x-6;
+    @apply col-span-full grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 sm:grid-cols-subgrid sm:gap-x-6;
   }
   .weekend-actions .link { @apply w-fit max-w-full text-[0.8125rem] leading-tight; }
   .visit-dialog {
@@ -107,7 +116,10 @@ import { church } from '../data/church';
   const countdown = document.querySelector<HTMLElement>('[data-countdown]');
   if (countdown) {
     const startLabel = countdown.querySelector<HTMLTimeElement>('[data-service-start]')!;
-    const timer = countdown.querySelector<HTMLElement>('[role=timer]')!;
+    const serviceLabel = startLabel.querySelector<HTMLElement>('[data-service-label]')!;
+    const serviceZone = startLabel.querySelector<HTMLElement>('[data-service-zone]')!;
+    const compactTimer = countdown.querySelector<HTMLElement>('[data-timer-compact]')!;
+    const fullTimer = countdown.querySelector<HTMLElement>('[data-timer-full]')!;
     const format = new Intl.DateTimeFormat('en-US', {
       timeZone: 'America/Phoenix', weekday: 'short', month: 'short', day: 'numeric',
       hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
@@ -120,14 +132,18 @@ import { church } from '../data/church';
       if (now >= target) {
         target = nextWeekendService(now);
         startLabel.dateTime = new Date(target).toISOString();
-        startLabel.textContent = format.format(target);
+        const parts = format.formatToParts(target);
+        const zone = parts.find(({ type }) => type === 'timeZoneName');
+        serviceLabel.textContent = parts.filter(part => part !== zone).map(({ value }) => value).join('').trimEnd();
+        serviceZone.textContent = zone ? ` ${zone.value}` : '';
       }
       const remaining = Math.ceil((target - now) / 1000);
       const days = Math.floor(remaining / 86400);
-      const hours = String(Math.floor(remaining / 3600) % 24).padStart(2, '0');
-      const minutes = String(Math.floor(remaining / 60) % 60).padStart(2, '0');
+      const hours = Math.floor(remaining / 3600) % 24;
+      const minutes = Math.floor(remaining / 60) % 60;
       const seconds = String(remaining % 60).padStart(2, '0');
-      timer.textContent = `Starts in ${days}d ${hours}h ${minutes}m ${seconds}s`;
+      fullTimer.textContent = `Starts in ${days}d ${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${seconds}s`;
+      compactTimer.textContent = remaining < 60 ? 'in under 1 min' : `in ${days ? `${days}d ` : ''}${hours}h ${minutes}m`;
       timeout = window.setTimeout(tick, 1000 - now % 1000);
     }
 

@@ -22,9 +22,9 @@ import CommunityBoard from '../components/CommunityBoard.astro';
       <section aria-labelledby="welcome-heading" class="relative isolate">
         <div class="container-x grid items-center gap-6 pt-7 sm:gap-10 sm:pt-13 md:grid-cols-[0.95fr_1.05fr] md:gap-8 lg:gap-[clamp(2rem,4vw,4rem)] lg:pt-15">
           <div>
-            <p class="eyebrow"><span>{church.city}</span><span aria-hidden="true" class="tracking-normal">🌵</span></p>
+            <p class="text-sm font-semibold text-muted">{church.city} <span aria-hidden="true">🌵</span></p>
             <h1 id="welcome-heading" class="h-display mt-4 text-[clamp(2.85rem,7.4vw,4.65rem)] leading-[0.97] sm:mt-5 md:text-[clamp(3rem,6.1vw,4.3rem)] lg:text-[clamp(3.9rem,5.9vw,5.5rem)]">
-              There’s a seat<br /> <span class="inline-block bg-[linear-gradient(transparent_85%,var(--color-accent-mark)_85%,var(--color-accent-mark)_94%,transparent_94%)]">saved for you.</span>
+              There’s a seat<br /> <span class="hero-heading-mark">saved for you.</span>
             </h1>
             <p class="mt-4 max-w-[29rem] text-pretty text-lg leading-normal text-muted sm:mt-5 sm:text-xl">
               We’re a community of broken people being transformed by Jesus. Come worship with us this weekend.
@@ -56,6 +56,23 @@ import CommunityBoard from '../components/CommunityBoard.astro';
 </BaseLayout>
 
 <style>
+  .hero-heading-mark {
+    position: relative;
+    isolation: isolate;
+    display: inline-block;
+  }
+  .hero-heading-mark::after {
+    content: "";
+    position: absolute;
+    inset: auto 1.2% 0.075em 45.5%;
+    z-index: -1;
+    height: 0.115em;
+    border-radius: 0.055em;
+    background: var(--color-accent-mark);
+    clip-path: polygon(0 27%, 25% 9%, 50% 0, 75% 2%, 100% 14%, 100% 85%, 75% 73%, 50% 72%, 25% 81%, 0 100%);
+    pointer-events: none;
+  }
+
   .welcome-gradient {
     position: relative;
   }

@@ -1,0 +1,250 @@
+﻿Section,URL,Sitemap modified,Method,HTTP,Page title,Main H1 count (HTML),Description length (HTML),Main images missing alt (HTML),Review note or recommendation
+pages,https://missionaz.org/,2026-12-16,GET,200,MISSION Church | Welcome to MISSION Church,1,128,0,"Put service times, address and Visit action before the video. Preserve the wordmark and photography."
+pages,https://missionaz.org/visit,2026-07-01,GET,200,MISSION Church | Plan Your Visit,2,49,1,Replace unpublished MISSION Night signup. Link directions and compress the 31.4 MB photo.
+pages,https://missionaz.org/groups,2025-08-29,GET,200,MISSION Church | Groups,1,132,0,Replace Life Groups form. Fix filter links and remove hardcoded 20+ count.
+pages,https://missionaz.org/find-community,2025-08-23,GET,200,MISSION Church | Find Community,1,71,0,Visit links here. Add a direct group finder action or merge with Groups.
+pages,https://missionaz.org/find-community/find-a-group,2025-03-17,GET,200,MISSION Church | Find Your Group,0,0,0,Keep childcare and day filters. Fit pagination within a narrow screen.
+pages,https://missionaz.org/find-community/men,2026-11-09,GET,200,MISSION Church | Men,1,153,0,Prefer this landing page over /men. Keep the active study detail link.
+pages,https://missionaz.org/find-community/women,2026-11-09,GET,200,MISSION Church | Women,1,104,1,Keep current study registration. Explain the other signup requires login.
+pages,https://missionaz.org/find-community/care,2026-08-04,GET,200,MISSION Church | Care,2,33,0,Offer a direct jump to the form. Clarify who responds and when.
+pages,https://missionaz.org/find-community/volunteer,2026-11-09,GET,200,MISSION Church | Volunteer,1,146,2,Surface the interest-only reassurance next to the first form link.
+pages,https://missionaz.org/kids,2026-09-29,GET,200,MISSION Church | Kids,2,111,0,Replace repeated Learn More labels with age-specific actions. Hide empty Events controls.
+pages,https://missionaz.org/kids/special-needs,2026-12-12,GET,200,MISSION Church | Created Kids Special Needs Ministry | Every Child…,2,153,0,Explain the step from Plan of Care to Created Kids Attendance before leaving.
+pages,https://missionaz.org/youth,2026-09-28,GET,200,MISSION Church | Youth,1,153,1,Compress 18.8 MB photo. Keep Sunday times and Room 500 visible. Clarify Tuesday reference.
+pages,https://missionaz.org/give,2026-03-23,GET,200,MISSION Church | Give,1,70,1,Separate one-time and monthly destinations. Disclose Pushpay before leaving.
+pages,https://missionaz.org/impact,2026-12-15,GET,200,MISSION Church | Impact,1,97,0,Use distinct local and global link names and highlight one current opportunity.
+pages,https://missionaz.org/impact/local,2026-10-20,GET,200,MISSION Church | Local,1,53,0,Move the Oct 24 to Nov 15 campaign to a dated recap or label its status.
+pages,https://missionaz.org/impact/global,2026-12-15,GET,200,MISSION Church | Global,1,150,0,Explain login before the interest form. Keep links to partners.
+pages,https://missionaz.org/about,2025-10-20,GET,200,MISSION Church | Beliefs and History,1,86,0,Keep history and beliefs. Follow the overview with a Visit link.
+pages,https://missionaz.org/baptism,2026-09-16,GET,200,MISSION Church | Baptisms,1,63,0,Clarify whether signup is for a class or a baptism. Explain the login step.
+pages,https://missionaz.org/staff,2026-09-08,GET,200,MISSION Church | Our Staff,0,21,0,Keep team roles on directory. Add a clear page heading. Resolve team URLs in sitemap.
+pages,https://missionaz.org/contact,2026-09-09,GET,200,MISSION Church | Contact,1,40,0,"Reuse map, phone, hours and service schedule on Visit. Connect prayer and care requests."
+pages,https://missionaz.org/kitchen-sink,2026-06-24,GET,200,MISSION Church | Kitchen Sink,2,0,0,Remove the component demo from public discovery and the production sitemap.
+pages,https://missionaz.org/messages,2025-05-13,GET,200,MISSION Church | Messages,0,0,0,Fix pager and initial scroll position. Keep filters and recent messages.
+pages,https://missionaz.org/terms,2025-06-10,GET,200,MISSION Church | Privacy & Terms,0,0,0,Keep an obvious effective date and contact. Add a clear page heading and summary.
+pages,https://missionaz.org/insider,2026-12-16,GET,200,MISSION Church | Insider,0,0,3,Use as a source for upcoming activities. Connect from the main navigation.
+pages,https://missionaz.org/playbook,2026-09-30,GET,200,MISSION Church | Playbook,0,0,0,Confirm intended audience. Replace or archive the Oct 3 and 4 edition.
+pages,https://missionaz.org/christmas,2026-12-08,GET,200,MISSION Church | Christmas at MISSION,0,0,0,Remove the past Dec 2 announcement and feature child programming and service choices.
+pages,https://missionaz.org/revival,2026-12-15,GET,200,MISSION Church | Revival Nights,2,0,0,Include the February 2027 dates beside registration. Correct MISSON.
+pages,https://missionaz.org/bosl,2026-06-30,GET,200,MISSION Church | Board of Servant Leaders,1,0,0,Archive July meeting RSVP. Unpublished destination.
+ministries,https://missionaz.org/deeply-rooted,2025-08-23,GET,200,MISSION Church | Deeply Rooted,1,104,0,Archive expired retreat registration or replace with the next event.
+ministries,https://missionaz.org/nursery,2025-08-23,GET,200,MISSION Church | Nursery,1,116,3,Preserve developmental room descriptions and add check-in location. Repair alt text.
+ministries,https://missionaz.org/preteen,2025-08-23,GET,200,MISSION Church | Preteen,1,92,1,Add arrival location and schedule next to the grade range. Repair alt text.
+ministries,https://missionaz.org/elementary,2025-08-23,GET,200,MISSION Church | Elementary,1,51,3,Keep classroom guidance. Add the check-in starting point and repair alt text.
+ministries,https://missionaz.org/preschool,2025-08-23,GET,200,MISSION Church | Preschool,1,109,1,Keep snack and classroom details. Name resource links and repair alt text.
+ministries,https://missionaz.org/men-2,2026-03-23,GET,200,MISSION Church | Women's Studies,1,153,0,Women’s Studies has a men’s description and expired signup. Retire or redirect.
+ministries,https://missionaz.org/men,2026-03-23,GET,200,MISSION Church | Men's Studies,1,153,0,Older study signup unavailable. Confirm replacement before redirecting.
+ministries,https://missionaz.org/young-adults,2025-12-03,GET,200,MISSION Church | Young Adults,1,102,0,Replace unavailable text notification signup. Provide a contact fallback.
+groups,https://missionaz.org/groups/financial-peace-university,2026-09-09,GET,200,MISSION Church | Financial Peace University,1,0,0,Keep childcare and Monday details. Show the January to April 2027 dates.
+groups,https://missionaz.org/groups/mens-studies,2026-11-09,GET,200,MISSION Church | Men's Studies,1,0,0,Keep current registration and add year to the listed schedule.
+groups,https://missionaz.org/groups/womens-fall-studies,2026-11-09,HEAD,200,,,,,
+groups,https://missionaz.org/groups/life-groups-at-mission,2026-09-09,HEAD,200,,,,,
+groups,https://missionaz.org/groups/celebrate-recovery,2026-09-09,HEAD,200,,,,,
+groups,https://missionaz.org/groups/divorcecare,2026-09-09,HEAD,200,,,,,
+groups,https://missionaz.org/groups/mending-the-soul,2026-12-01,HEAD,200,,,,,
+groups,https://missionaz.org/groups/motorcycle-group,2026-10-20,HEAD,200,,,,,
+groups,https://missionaz.org/groups/young-adults-weekly-gatherings,2026-09-09,HEAD,200,,,,,
+groups,https://missionaz.org/groups/post-mormon,2026-09-09,HEAD,200,,,,,
+groups,https://missionaz.org/groups/moms-in-prayer,2026-09-09,HEAD,200,,,,,
+groups,https://missionaz.org/groups/marriage-restoration,2026-12-15,HEAD,200,,,,,
+groups,https://missionaz.org/groups/immerse-prophets,2026-11-09,HEAD,200,,,,,
+groups,https://missionaz.org/groups/griefshare,2026-09-09,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-emmanuel,2026-12-15,GET,200,MISSION Church | Names of God in the Bible : Emmanuel,1,0,0,Keep related messages. Add a short summary and text alternative to the media.
+messages,https://missionaz.org/message/names-of-god-in-the-bible-christ,2026-12-07,GET,200,MISSION Church | Names of God in the Bible: Christ,1,0,0,Keep related messages. Add a short summary and text alternative to the media.
+messages,https://missionaz.org/message/live-from-mission-church-sunday-worship-experience,2026-12-01,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-the-word,2026-11-23,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-makkeh,2026-11-16,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-elohim-marom,2026-11-16,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-gmolah,2026-11-16,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-shaman,2026-11-09,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-hoseenu,2026-11-03,HEAD,200,,,,,
+messages,https://missionaz.org/message/praying-for-the-inner-man-brent-hatchett,2026-10-29,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-maoz,2026-10-05,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-tsidkenu,2026-09-16,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-goel,2026-09-16,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-yahweh-raah,2026-09-16,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-chezeq,2026-08-25,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-sabaoth,2026-08-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-ruach-elohim,2026-08-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-shaphat,2026-08-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-shalom,2026-07-20,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-father-and-abba,2026-06-22,HEAD,200,,,,,
+messages,https://missionaz.org/message/anchored-steve-carter,2026-06-15,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-mkadesh,2026-06-01,HEAD,200,,,,,
+messages,https://missionaz.org/message/even-if-faith,2026-05-18,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-nissi,2026-05-05,HEAD,200,,,,,
+messages,https://missionaz.org/message/paul-artino-compassion,2026-04-20,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-son-of-david,2026-03-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-rophe-jehovah-rapha,2026-03-23,HEAD,200,,,,,
+messages,https://missionaz.org/message/salt-and-light-of-the-earth,2026-03-16,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-yah-or-jah,2026-03-16,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-yahweh,2026-03-02,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-jehovah-jireh,2026-02-26,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-el-olam,2026-02-26,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-el-shaddai,2026-02-26,HEAD,200,,,,,
+messages,https://missionaz.org/message/a-presence-seeking-posture,2026-02-26,HEAD,200,,,,,
+messages,https://missionaz.org/message/names-of-god-in-the-bible-elohim,2026-01-29,HEAD,200,,,,,
+messages,https://missionaz.org/message/i-actually-did-a-sermon-on-this-topic,2025-12-29,HEAD,200,,,,,
+messages,https://missionaz.org/message/hope-is-an-attachment,2025-12-29,HEAD,200,,,,,
+messages,https://missionaz.org/message/teach-us-to-number-our-28-000-days,2025-12-09,HEAD,200,,,,,
+messages,https://missionaz.org/message/teach-us-to-number-our-4-000-weeks,2025-11-24,HEAD,200,,,,,
+messages,https://missionaz.org/message/teach-us-to-number-our-900-months,2025-11-24,HEAD,200,,,,,
+messages,https://missionaz.org/message/teach-us-to-number-our-75-years,2025-11-10,HEAD,200,,,,,
+messages,https://missionaz.org/message/teach-us-to-number-our-one-life,2025-11-10,HEAD,200,,,,,
+messages,https://missionaz.org/message/real-prescence,2025-11-10,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-practice-of-fasting,2025-10-20,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-practice-of-meditation,2025-10-20,HEAD,200,,,,,
+messages,https://missionaz.org/message/your-kingdom-come,2025-10-07,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-practice-of-hospitality,2025-10-07,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-practice-of-contentment,2025-09-16,HEAD,200,,,,,
+messages,https://missionaz.org/message/jesus-parable-of-taking-the-lowest-seat-explained,2025-09-06,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-least-obeyed-commands-of-christ,2025-09-06,HEAD,200,,,,,
+messages,https://missionaz.org/message/god-cant-bless-what-you-refuse-to-baptize,2025-09-06,HEAD,200,,,,,
+messages,https://missionaz.org/message/psalm-107-and-sharing-your-story-2,2025-09-06,HEAD,200,,,,,
+messages,https://missionaz.org/message/a-summary-of-what-proverbs-says-re-money-and-your-%EF%B8%8F-and-a-testimony-of-the-blessings-of-giving-2,2025-09-06,HEAD,200,,,,,
+messages,https://missionaz.org/message/monopoly-and-true-life-2,2025-09-06,HEAD,200,,,,,
+messages,https://missionaz.org/message/two-masters-only-one-matters-2,2025-09-06,HEAD,200,,,,,
+messages,https://missionaz.org/message/jesus-gives-his-two-cents-on-giving-luke-21-message,2025-09-06,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-practice-of-abiding,2025-09-03,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-practice-of-generosity,2025-09-03,HEAD,200,,,,,
+messages,https://missionaz.org/message/god-as-a-father-david-campbell,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/living-by-faith-alex-sagot,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/luke-macdonald-summer-speaker-series,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/david-campbell-summer-speaker-series,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/steve-carter-summer-speaker-series,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/brad-cooper-summer-speaker-series,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/its-ok-to-be-andrew-filmore-bouldes,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/humankindness-joel-thomas,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/is-there-us-and-them-brent-hatchett,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/what-kind-of-worship-does-god-want-luke-macdonald,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/receive-the-kingdom-like-a-child-2,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/god-does-miracles-through-ordinary-people-jake-sweetman,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/live-in-harmony-with-one-another-steve-carter-2,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/theres-no-spiritual-lottery-just-spiritual-investment,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/slowly-building-your-house-on-the-rock-matthew-7,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/but-actually-though-how-do-we-grow-the-fruit-of-the-spirit-galatians-5,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/spiritualitys-speed-slow-psalm-1,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/filled-with-the-spirit-blessed-by-belief-luke-1,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-words-about-the-word-luke-2,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-sound-of-christmas,2025-08-30,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-practice-of-footwashing,2025-08-19,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-practice-of-forgetting,2025-08-11,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-practice-of-remembrance,2025-08-11,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-practice-of-prayer,2025-07-31,HEAD,200,,,,,
+messages,https://missionaz.org/message/5-monumental-truths-about-jesus-christ-the-lord-acts-26-sermon,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/point-of-impact-part-1,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-anointed-one,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/jesus-name-literally-means,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/immanuel-eugene-cho,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/how-to-have-your-best-year-yet-spiritually,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/jesus-gives-the-secret-to-prayer-and-my-life-long-struggle-with-mental-health,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/how-to-pray-for-an-hour,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/does-god-change-his-mind-and-if-so-can-we-affect-it,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/you-are-more-like-elijah-than-you-think,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/have-you-ever-heard-a-sermon-on-lamenting-before,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/did-you-know-jesus-prayed-for-you,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/a-huge-tip-for-understanding-the-bible,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/why-is-all-this-weird-stuff-in-the-bible,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/dozens-of-ways-the-bible-is-about-jesus,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-many-promises-of-god,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/is-solomon-right-is-life-empty-part-1,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/your-life-is-spent-chasing-after-wind-or-chasing-after-wonder-part-2,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/does-everyone-have-a-universal-longing-part-3,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/why-is-solomon-so-depressed-part-4,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/bible-study-tips-and-tricks-with-steve-carter-acts-16,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/god-says-when-not-if-you-fast,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/jesus-gives-his-two-cents-on-giving,2025-05-14,HEAD,200,,,,,
+messages,https://missionaz.org/message/two-masters-only-one-matters,2025-05-14,HEAD,200,,,,,
+messages,https://missionaz.org/message/monopoly-and-true-life,2025-05-14,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-way-of-repentance-seems-upside-down-matthew-4,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-first-line-of-jesus-first-sermon,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/how-to-mourn-and-grieve-as-a-christian,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/what-is-meekness-and-why-is-it-so-important-to-jesus,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/four-more-beatitudes,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/blessed-in-persecution,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/jesus-made-christians-to-preserve-and-brighten-the-world,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/how-does-jesus-choose-his-disciples-followers-and-is-disciple-a-verb,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/jesus-heals-leprosy,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/jesus-secret-to-spiritual-strength,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/three-ways-jesus-people-see-things-upside-down,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/an-overview-of-the-parables-of-jesus-christ-the-lord,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-parable-of-the-weeds-and-the-wheat-are-christians-called-to-judge,2025-05-14,HEAD,200,,,,,
+messages,https://missionaz.org/message/the-kingdom-of-heaven-is-like-a-mustard-seed-leaven-hidden-treasure-a-pearl-and-a-net,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.org/message/jesus-parable-of-the-talents-and-specifically-what-it-means-for-you-today,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.sfo3.digitaloceanspaces.com/study-guides/Jesus-Parable-of-the-Talents-and-specifically-what-it-means-for-you-today.pdf,2025-03-30,HEAD,200,,,,,External study guide. Header check only.
+messages,https://missionaz.org/message/the-lost-sheep-and-the-lost-coin,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.sfo3.digitaloceanspaces.com/study-guides/The-Lost-Sheep-and-the-Lost-Coin.pdf,2025-03-30,HEAD,200,,,,,External study guide. Header check only.
+messages,https://missionaz.org/message/the-parable-of-the-great-banquet-explained,2025-05-17,HEAD,200,,,,,
+messages,https://missionaz.sfo3.digitaloceanspaces.com/study-guides/life_notes.pdf,2025-01-07,HEAD,200,,,,,External study guide. Header check only.
+messages,https://missionaz.org/message/jesus-parable-of-who-to-invite-to-your-party,2025-09-06,HEAD,200,,,,,
+series,https://missionaz.org/series/standalone-2026,2026-03-16,GET,404,Page Not Found - MISSION ChurchMISSION Church,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/know-god,2025-12-29,GET,404,Page Not Found - MISSION ChurchMISSION Church,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/advent-2025,2025-12-29,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/slowest,2025-11-10,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/standalone-2025,2025-10-07,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/season-of-impact,2025-09-06,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/mothers-day-2024,2025-09-06,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/point-of-impact-2023,2025-09-06,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/summer-speaker-series-2025,2025-08-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/summer-speaker-series-2024,2025-08-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/slower,2025-07-31,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/acts,2025-04-19,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/point-of-impact-2022,2025-04-19,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/unto-us,2025-04-19,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/what-if-you-prayed-about-it-this-whole-year,2025-04-19,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/the-bible-tl-dr,2025-04-19,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/mothers-day-standalone,2025-04-19,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/ecclesiastes,2025-04-19,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/standalone-2023,2025-04-19,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/god-answers-prayers,2025-03-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/the-point-of-impact-2023,2025-03-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/good-news-great-joy,2025-03-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/upside-down-jesus,2025-03-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/summer-speaker-series,2025-03-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/stories,2025-01-09,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/the-least-obeyed-commands-of-christ,2025-01-07,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/slow,2025-08-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+series,https://missionaz.org/series/the-sound-of-christmas-2024,2025-08-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/sean-happ,2026-06-24,GET,404,Page Not Found - MISSION ChurchMISSION Church,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/kyle-price,2026-05-05,GET,404,Page Not Found - MISSION ChurchMISSION Church,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/alma-encinas-klechak,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/sean-hamer,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/dwaine-beadnell,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/don-gentry,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/tyler-muench,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/bryan-rogers,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/bailey-tonkinson,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/ak-king,2025-08-12,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/megan-kopshy,2025-08-04,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/ty-winder,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/katie-sutherland,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/kylie-jones,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/hailey-dart,2025-12-31,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/austin-prutsman,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/phil-del-vecchio,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/bri-macdonald,2026-01-02,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/marcus-wilborn,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/mike-patterson,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/elijah-martinez,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/mason-clegg,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/erin-rhineheimer,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/joey-ruppert,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/heidi-mckinley,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/tj-brooks,2026-04-20,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/matt-pieper,2026-07-20,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/madalyn-bizak,2025-08-04,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/kyle-knox,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/kaylin-pieper,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/ben-mckinley,2025-08-13,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/micah-fraley,2026-02-25,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/connor-sawyers,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/michael-evancoe,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/jenna-sawyers,2026-01-02,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/francine-konieczny,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/erin-lundsten,2025-12-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/logan-lewis,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/landon-macdonald-2,2025-04-24,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/hayden-knox-2,2025-12-30,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/allyson-valder,2025-12-02,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/landon-macdonald,2025-01-07,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.
+team,https://missionaz.org/team/kevin-rhineheimer,2026-06-23,HEAD,404,,,,,Remove from sitemap unless a real public detail page is restored.

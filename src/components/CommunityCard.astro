@@ -94,12 +94,30 @@ const { href, title, description, action, image, layout = 'stack' } = Astro.prop
     color: var(--color-on-gold);
   }
 
-  .community-card--row {
-    @apply grid grid-cols-[minmax(5rem,28%)_minmax(0,1fr)] items-center gap-1.5 sm:gap-3;
+  :global(li:not(:first-child)) > .community-card--row {
+    @apply rounded-none border-t border-line bg-transparent px-0 pt-4 pb-1 shadow-none;
   }
 
-  .community-card--row .card-copy { @apply py-1 sm:py-1.5; }
-  .community-card--row .card-action { @apply pt-1.5; }
+  :global(li:not(:first-child)) > .community-card--row .card-image {
+    display: none;
+  }
+
+  :global(li:not(:first-child)) > .community-card--row .card-copy {
+    @apply grid items-start gap-x-3 p-0;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .community-card--row .card-date { @apply col-span-full; }
+  .community-card--row .card-description { @apply col-start-1; }
+  :global(li:not(:first-child)) > .community-card--row .card-action {
+    @apply col-start-2 row-start-2 row-span-2 m-0 self-center p-0;
+  }
+
+  @media (max-width: 40rem) {
+    :global(li:not(:first-child)) > .community-card--row .card-action {
+      @apply col-span-full row-auto mt-2;
+    }
+  }
 
   :global([data-featured-first] > li:first-child) > .community-card {
     --card-radius: 1.5rem;

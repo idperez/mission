@@ -1,0 +1,130 @@
+---
+import '../../../styles/global.css';
+import HeroVideo from '../../../components/HeroVideo.astro';
+import { church } from '../../../data/church';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV
+    ? ['compare', 'quiet', 'film-led', 'wide'].map(view => ({ params: { view } }))
+    : [];
+}
+
+const versions = [
+  { id: 'quiet', title: 'The quieter welcome' },
+  { id: 'film-led', title: 'Let the film lead' },
+  { id: 'wide', title: 'A wide film' },
+];
+const view = Astro.params.view;
+const compare = view === 'compare';
+const title = versions.find(version => version.id === view)?.title ?? 'Compare the welcome';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title} | MISSION</title>
+  </head>
+  <body>
+    {compare ? (
+      <main class="board">
+        <h1 class="h-display text-3xl">Compare the welcome</h1>
+        <div class="versions">
+          {versions.map(({ id, title }) => (
+            <section class="min-w-0">
+              <div class="version-label">
+                <h2 class="font-bold">{title}</h2>
+                <a href={'/preview/heroes/' + id} aria-label={'Open ' + title + ' at full size'}>Full size ↗</a>
+              </div>
+              <div class="stage">
+                <iframe src={'/preview/heroes/' + id} title={title} allow="autoplay; fullscreen"></iframe>
+              </div>
+            </section>
+          ))}
+        </div>
+      </main>
+    ) : (
+      <main class="hero" data-layout={view}>
+        <div class="heading">
+          <p class="text-sm font-semibold text-muted">{church.city} <span aria-hidden="true">🌵</span></p>
+          <h1 class="h-display">There’s a seat<br /><span>saved for you.</span></h1>
+        </div>
+        <div class="invitation">
+          <p>We’re a community of broken people being transformed by Jesus. Come worship with us this weekend.</p>
+          <div class="actions">
+            <a class="btn-primary" href={church.links.visit}>Plan your visit →</a>
+            <a class="link" href={church.links.watchLive}>Watch online</a>
+          </div>
+        </div>
+        <div class="film"><HeroVideo /></div>
+        <script is:inline>
+          // Each preview is an independent, muted player in the comparison.
+          const video = document.getElementById('welcome-video');
+          if (video) video.dataset.source += '&autopause=0';
+        </script>
+      </main>
+    )}
+  </body>
+</html>
+<style>
+  .board { padding: clamp(1rem, 2.5vw, 2.5rem); }
+  .versions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .version-label { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .version-label a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; }
+  .stage { container-type: inline-size; overflow: hidden; border: 1px solid var(--color-line); background: var(--color-paper); }
+  .stage iframe { display: block; border: 0; width: 100%; height: 100%; }
+  .hero { max-width: 84rem; margin: auto; display: grid; grid-template-columns: .95fr 1.05fr; grid-template-areas: 'heading film' 'copy film'; column-gap: 4%; padding: 5.5% 5%; background: linear-gradient(145deg, color-mix(in oklab, var(--color-wash) 48%, var(--color-paper)), var(--color-paper) 85%); }
+  .heading { grid-area: heading; align-self: end; }
+  .heading h1 { margin: 1rem 0; font-size: clamp(3rem, 6.4vw, 5.5rem); line-height: .97; }
+  .heading h1 span { text-decoration: underline var(--color-accent-mark) .055em; text-underline-offset: .07em; }
+  .invitation { grid-area: copy; max-width: 29rem; color: var(--color-muted); font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+  .actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; font-size: 1rem; }
+  .film { grid-area: film; align-self: center; min-width: 0; }
+  [data-layout='film-led'] { grid-template-columns: 36fr 60fr; padding-right: 0; }
+  [data-layout='wide'] { grid-template-columns: 1fr 1fr; grid-template-areas: 'film film' 'heading copy'; row-gap: 1.75rem; padding: 0 0 2.5rem; }
+  [data-layout='wide'] .heading { padding-left: 10%; }
+  [data-layout='wide'] .invitation { padding-right: 10%; align-self: center; }
+  [data-layout='wide'] .film :global(#welcome-video) { aspect-ratio: 3.4; }
+  [data-layout='film-led'] .film :global(#welcome-video) { aspect-ratio: 1.5; }
+  :is([data-layout='wide'], [data-layout='film-led']) .film :global(.relative.isolate) { margin: 0; }
+  :is([data-layout='wide'], [data-layout='film-led']) .film :global(.absolute.-z-10) { display: none; }
+  :is([data-layout='wide'], [data-layout='film-led']) .film :global(#welcome-video) { border-radius: 0; }
+  @media (max-width: 760px) {
+    .versions { grid-template-columns: 1fr; }
+    .hero { grid-template-columns: 1fr; grid-template-areas: 'heading' 'copy' 'film'; padding: 6%; }
+    .film { margin-top: 1.5rem; }
+    [data-layout='film-led'] { grid-template-columns: 1fr; grid-template-areas: 'heading' 'film' 'copy'; }
+    [data-layout='film-led'] .film { margin: .25rem -6.82% 1.25rem; }
+    [data-layout='wide'] { grid-template-columns: 1fr; grid-template-areas: 'film' 'heading' 'copy'; gap: 0; padding: 0 0 1.5rem; }
+    [data-layout='wide'] .film { margin: 0 0 1.25rem; }
+    [data-layout='wide'] .film :global(#welcome-video) { aspect-ratio: 2.1; }
+    [data-layout='wide'] :is(.heading,.invitation) { padding: 0 6%; }
+  }
+</style>
+<script>
+  for (const frame of document.querySelectorAll<HTMLIFrameElement>('.stage iframe')) {
+    const stage = frame.parentElement!;
+    function fit() {
+      const mobile = matchMedia('(max-width: 760px)').matches;
+      const width = mobile ? stage.clientWidth : Math.max(1100, stage.clientWidth);
+      const scale = stage.clientWidth / width;
+      const hero = frame.contentDocument?.querySelector('main');
+      if (!hero || !scale) return;
+      frame.style.width = width + 'px';
+      const height = Math.ceil(hero.getBoundingClientRect().height);
+      frame.style.height = height + 'px';
+      frame.style.transformOrigin = 'top left';
+      frame.style.transform = 'scale(' + scale + ')';
+      stage.style.height = Math.ceil(height * scale) + 2 + 'px';
+    }
+    function observeHero() {
+      const hero = frame.contentDocument?.querySelector('main');
+      if (hero) new ResizeObserver(fit).observe(hero);
+      fit();
+    }
+    frame.addEventListener('load', observeHero);
+    observeHero();
+    new ResizeObserver(fit).observe(stage);
+  }
+</script>

@@ -158,8 +158,8 @@ const welcomeTeam = [
   }
 
   .welcome-note {
-    --paper-note: light-dark(#ffe08a, oklch(0.345 0.058 85));
-    --sticker-edge: #cf941b;
+    --note-paper: light-dark(oklch(0.922 0.062 89), oklch(0.340 0.039 83));
+    --note-accent: light-dark(oklch(0.67 0.045 79), oklch(0.64 0.039 79));
     --picture-angle: -7deg;
     --tag-angle: 4deg;
     position: relative;
@@ -170,33 +170,33 @@ const welcomeTeam = [
     padding: 4.65rem 1.35rem 1.15rem;
     border: 1px solid color-mix(in oklch, var(--color-ink) 13%, transparent);
     border-radius: 1.35rem;
-    background-color: var(--paper-note);
+    background-color: var(--note-paper);
     box-shadow: 0 4px color-mix(in oklch, var(--color-ink) 11%, transparent);
   }
 
   .welcome-note[data-topic="tj"] {
-    --paper-note: light-dark(#ffddcc, oklch(0.335 0.052 48));
-    --sticker-edge: #e48b68;
+    --note-paper: light-dark(oklch(0.925 0.030 50), oklch(0.334 0.036 52));
+    --note-accent: light-dark(oklch(0.663 0.062 44), oklch(0.633 0.05 44));
     --picture-angle: 7deg;
     --tag-angle: -5deg;
   }
 
   .welcome-note[data-topic="alma"] {
-    --paper-note: light-dark(#e8e0f3, oklch(0.345 0.049 305));
-    --sticker-edge: #a288c3;
+    --note-paper: light-dark(oklch(0.923 0.015 321), oklch(0.338 0.024 321));
+    --note-accent: light-dark(oklch(0.655 0.04 348), oklch(0.625 0.034 348));
     --picture-angle: -5deg;
     --tag-angle: 3deg;
   }
 
   .welcome-note[data-topic="kevin"] {
-    --paper-note: light-dark(#deebd6, oklch(0.335 0.042 133));
-    --sticker-edge: #87a870;
+    --note-paper: light-dark(oklch(0.926 0.022 128), oklch(0.334 0.029 122));
+    --note-accent: light-dark(oklch(0.66 0.052 128), oklch(0.632 0.04 128));
     scroll-margin-top: 4.75rem;
   }
 
   .welcome-note[data-topic="landon"] {
-    --paper-note: light-dark(#dceaf4, oklch(0.340 0.050 239));
-    --sticker-edge: #7ea1ba;
+    --note-paper: light-dark(oklch(0.928 0.012 233), oklch(0.336 0.023 234));
+    --note-accent: light-dark(oklch(0.655 0.04 236), oklch(0.625 0.035 236));
     --picture-angle: 5deg;
     --tag-angle: -3deg;
   }
@@ -213,7 +213,7 @@ const welcomeTeam = [
     top: -1.05rem;
     right: 0.75rem;
     width: clamp(3rem, 6vw, 5.4rem);
-    color: var(--color-ink);
+    color: color-mix(in oklab, var(--color-ink) 55%, var(--note-accent));
     pointer-events: none;
   }
 
@@ -256,7 +256,7 @@ const welcomeTeam = [
     border: 4px solid var(--color-shell);
     border-radius: 50%;
     background-color: var(--color-shell);
-    box-shadow: 0 0 0 1px var(--color-ink), 4px 4px var(--sticker-edge);
+    box-shadow: 0 0 0 1px var(--color-ink), 4px 4px var(--note-accent);
     transform: rotate(var(--picture-angle));
   }
 
@@ -326,7 +326,7 @@ const welcomeTeam = [
     .note-doodle { display: none; }
     .profile { position: static; width: auto; max-width: none; }
     .profile-trigger { @apply w-full items-center gap-2.5 px-2.5 py-2; }
-    .portrait { width: 2.75rem; border-width: 2px; box-shadow: 2px 2px var(--sticker-edge); }
+    .portrait { width: 2.75rem; border-width: 2px; box-shadow: 2px 2px var(--note-accent); }
     .profile-tag {
       @apply min-w-0 flex-1 justify-between gap-2 leading-tight;
       margin: 0;
