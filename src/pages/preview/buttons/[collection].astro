@@ -1,0 +1,80 @@
+---
+import '../../../styles/global.css';
+import { church } from '../../../data/church';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { collection: 'gold' } }] : [];
+}
+
+const treatments = [
+  { id: 'plain', name: 'Plain gold' },
+  { id: 'outline', name: 'Gold with an ink outline' },
+  { id: 'pressed', name: 'Amber with a raised edge' },
+];
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gold button comparison | MISSION</title>
+  </head>
+  <body>
+    <main class="container-x py-8">
+      <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <h1 class="h-display text-3xl">Gold button comparison</h1>
+        <label class="font-bold">Appearance
+          <select class="ml-2 min-h-11 rounded-lg border border-edge bg-paper px-2" id="appearance">
+            <option value="light">Light</option><option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+      <div class="treatments">
+        {treatments.map(({ id, name }) => (
+          <section data-treatment={id}>
+            <h2 class="h-display mb-3 text-xl">{name}</h2>
+            <div class="sample-header flex flex-wrap items-center justify-between gap-2 border-b border-ink/15 bg-wash px-4 py-3">
+              <img src="/images/mission-wordmark.png" width="112" height="23" alt="MISSION" class="w-28 [filter:var(--wordmark-filter,none)]" />
+              <a class="btn-primary min-h-11 px-3 sm:px-5" href={church.links.give}>Give</a>
+            </div>
+            <div class="sample-hero px-4 pt-7 pb-8">
+              <p class="text-sm font-semibold text-muted">{church.city} 🌵</p>
+              <h3 class="h-display mt-3 text-4xl leading-none">There’s a seat<br />saved for you.</h3>
+              <div class="mt-5 flex flex-wrap items-center gap-2">
+                <a class="btn-primary px-3" href={church.links.visit}>Plan your visit →</a>
+                <a class="btn-outline px-3" href={church.links.watchLive}>Watch online</a>
+              </div>
+            </div>
+          </section>
+        ))}
+      </div>
+    </main>
+    <script>
+      const appearance = document.querySelector<HTMLSelectElement>('#appearance');
+      appearance?.addEventListener('change', () => {
+        document.documentElement.dataset.theme = appearance.value;
+      });
+    </script>
+  </body>
+</html>
+<style>
+  main { padding-block: 2rem; }
+  .treatments { display: grid; align-items: start; gap: 1.5rem; margin-top: 1.5rem; }
+  @media (min-width: 52rem) { .treatments { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .sample-hero { padding-block: 1.5rem; }
+  .sample-hero h3 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+
+  .sample-hero {
+    background: linear-gradient(to bottom right in oklab,
+      color-mix(in oklab, var(--color-wash) 65%, var(--color-paper)),
+      color-mix(in oklab, var(--color-wash-end) 65%, var(--color-paper)));
+  }
+  [data-treatment='plain'] .btn-primary { box-shadow: none; }
+  [data-treatment='pressed'] .btn-primary {
+    --edge: #634206;
+    background: #edb431;
+    box-shadow: inset 0 0 0 1px var(--edge), 0 3px 0 var(--edge);
+  }
+  [data-treatment='pressed'] .btn-primary:hover { background: #f4c149; }
+  [data-treatment='pressed'] .btn-primary:active { translate: 0 2px; box-shadow: inset 0 0 0 1px var(--edge), 0 1px 0 var(--edge); }
+</style>

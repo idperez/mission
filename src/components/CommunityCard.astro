@@ -24,11 +24,9 @@ const { href, title, description, action, image, layout = 'stack' } = Astro.prop
     {Astro.slots.has('note') && <p class="card-note"><slot name="note" /></p>}
     <span class="card-action">
       <span>{action}</span>
-      <span class="card-arrow" aria-hidden="true">
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 15 15 5M7 5h8v8" />
-        </svg>
-      </span>
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+        <path d="M5 15 15 5M7 5h8v8" />
+      </svg>
     </span>
   </div>
 </a>
@@ -71,7 +69,7 @@ const { href, title, description, action, image, layout = 'stack' } = Astro.prop
   .card-note { display: none; }
 
   .card-action {
-    @apply mt-auto flex w-full items-center justify-between gap-1.5 pt-2.5 text-sm font-extrabold leading-tight;
+    @apply mt-auto flex w-fit max-w-full items-center gap-1.5 pt-3 pb-0.5 text-sm font-extrabold leading-tight;
   }
 
   .card-action > span:first-child {
@@ -79,19 +77,8 @@ const { href, title, description, action, image, layout = 'stack' } = Astro.prop
     text-decoration-color: var(--color-accent-mark, var(--color-edge));
   }
 
-  .card-arrow {
-    @apply grid size-7 shrink-0 place-items-center rounded-full sm:size-8;
-    background-color: light-dark(color-mix(in oklab, var(--card-tint) 36%, var(--color-sand)), var(--color-gold));
-    color: light-dark(var(--color-ink), var(--color-on-gold));
-  }
-
   .community-card:is(:hover, :focus-visible) .card-action > span:first-child {
     @apply decoration-current;
-  }
-
-  .community-card:is(:hover, :focus-visible) .card-arrow {
-    background-color: light-dark(var(--color-gold), var(--color-gold-hover));
-    color: var(--color-on-gold);
   }
 
   :global(li:not(:first-child)) > .community-card--row {
@@ -124,9 +111,7 @@ const { href, title, description, action, image, layout = 'stack' } = Astro.prop
     --card-inset: 0.625rem;
     @apply flex items-stretch;
     gap: 0;
-    background: linear-gradient(165deg in oklab,
-      color-mix(in oklab, var(--card-tint) 38%, var(--card-surface)),
-      var(--card-surface) 76%);
+    background: color-mix(in oklab, var(--card-tint) 20%, var(--card-surface));
   }
 
   :global([data-featured-first] > li:first-child) > .community-card .card-copy {
@@ -142,10 +127,8 @@ const { href, title, description, action, image, layout = 'stack' } = Astro.prop
   }
 
   :global([data-featured-first] > li:first-child) > .community-card .card-action { @apply pt-3.5; }
-  :global([data-featured-first] > li:first-child) > .community-card .card-arrow { @apply size-9; }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .card-action > span:first-child { transition: text-decoration-color var(--hover-timing); }
-    .card-arrow { transition: background-color var(--hover-timing), color var(--hover-timing); }
   }
 </style>

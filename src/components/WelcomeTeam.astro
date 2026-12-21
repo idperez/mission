@@ -65,7 +65,7 @@ const welcomeTeam = [
 <section id="meet-the-team" tabindex="-1" aria-labelledby="team-heading" class="container-x mb-10 scroll-mt-5 md:mb-22">
   <div class="team-header grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-6">
     <div>
-      <p class="eyebrow">Your first visit</p>
+      <p class="visit-label text-sm font-semibold text-muted">Your first visit</p>
       <h2 id="team-heading" class="h-section mt-2 max-w-[38rem]">Meet the people who’ll <span class="team-heading-mark">welcome you<svg viewBox="0 0 175 18" preserveAspectRatio="none" fill="none" aria-hidden="true">
         <path d="M3 10C35 4 91 3 140 5 158 6 168 8 172 9M31 15c32-4 80-5 126-3" />
       </svg></span></h2>
@@ -318,7 +318,7 @@ const welcomeTeam = [
   @media (width < 48rem) {
     .team-header { @apply items-center gap-x-2 gap-y-1; }
     .team-header > div { display: contents; }
-    .team-header .eyebrow { @apply col-start-1 row-start-1; }
+    .team-header .visit-label { @apply col-start-1 row-start-1; }
     .team-header > .link { @apply col-start-2 row-start-1; }
     .team-header h2 { @apply col-span-full row-start-2 mt-0 text-[clamp(1.7rem,6.3vw,2.25rem)]; }
 

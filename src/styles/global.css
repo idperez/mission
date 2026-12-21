@@ -101,14 +101,12 @@
 
 @layer components {
   .container-x { @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-10; }
-  .btn-primary { @apply btn bg-gold text-on-gold hover:bg-gold-hover; }
+  .btn-primary { @apply btn bg-gold text-on-gold inset-ring-1 inset-ring-on-gold hover:bg-gold-hover focus-visible:outline-ink; }
   .btn-outline { @apply btn border border-edge bg-sand text-ink hover:border-ink hover:bg-card; }
   .btn-light { @apply btn text-white ring-1 ring-inset ring-white/40 hover:bg-white hover:text-night; }
-  .eyebrow { @apply flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.15em] text-muted; }
-  .eyebrow::before { content: ""; @apply size-2 shrink-0 rounded-full bg-accent-mark; }
   .h-section { @apply h-display text-4xl leading-[1.06] sm:text-5xl; }
   .card { @apply rounded-[1.65rem] bg-card ring-1 ring-edge shadow-soft; }
   .link { @apply inline-flex min-h-11 items-center gap-2 font-extrabold text-ink underline decoration-accent-mark decoration-2 underline-offset-4 hover:decoration-ink; }
   .nav-link { @apply flex min-h-11 items-center rounded-full px-3.5 text-[15px] font-bold hover:bg-sand; }
-  .footer-link { @apply inline-flex min-h-11 items-center text-white/85 underline decoration-transparent underline-offset-4 hover:text-white hover:decoration-current; }
+  .footer-link { @apply inline-flex min-h-11 min-w-11 items-center text-white/85 underline decoration-transparent underline-offset-4 hover:text-white hover:decoration-current; }
 }

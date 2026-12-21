@@ -1,294 +1,137 @@
 ---
-import { visitorQuestions } from '../data/askMission';
 import { church } from '../data/church';
 ---
 
-<div class="ask-launcher">
-  <button type="button" popovertarget="ask-mission" class="btn-outline ask-trigger">
-    <span class="ask-icon" aria-hidden="true"></span>
-    Ask MISSION
-  </button>
-  <a href={church.links.contact} class="btn-outline ask-contact-fallback">Contact MISSION</a>
-</div>
+<a href={church.links.contact} class="ask-stamp" aria-label="Ask MISSION" data-ask-stamp>
+  <span class="ask-label"><span><span>Ask MISSION</span></span></span>
+  <span class="ask-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 4H6a3 3 0 0 0-3 3v12l4.5-3H19a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Z" />
+      <path d="M8 9h8M8 12h5" />
+    </svg>
+  </span>
+</a>
 
-<section id="ask-mission" popover="auto" aria-labelledby="ask-mission-title" class="ask-panel">
-  <header class="ask-header">
-    <div class="ask-title">
-      <span class="ask-icon" aria-hidden="true"></span>
-      <h2 id="ask-mission-title" class="h-display text-2xl leading-tight" tabindex="-1" autofocus>Ask MISSION</h2>
-    </div>
-    <button type="button" popovertarget="ask-mission" popovertargetaction="hide" aria-label="Close Ask MISSION" class="ask-close">
-      <span aria-hidden="true">×</span>
-    </button>
-  </header>
+<script>
+  interface MissionChat {
+    open(): void;
+  }
 
-  <div class="ask-content">
-    <div class="ask-welcome">
-      <p class="h-display text-xl">Hi, glad you’re here.</p>
-      <p class="mt-1 text-sm leading-relaxed text-muted">Planning a first visit? I can help with service times, parking, and what to expect.</p>
-    </div>
+  const launcher = document.querySelector<HTMLAnchorElement>('[data-ask-stamp]');
+  const getChat = () => (window as Window & { MissionChat?: MissionChat }).MissionChat;
 
-    <div class="ask-transcript" data-ask-transcript role="log" aria-label="Ask MISSION conversation" aria-relevant="additions"></div>
+  if (launcher) {
+    const stamp = launcher;
+    const syncWithScroll = () => stamp.toggleAttribute('data-compact', window.scrollY > 0);
+    syncWithScroll();
+    window.addEventListener('scroll', syncWithScroll, { passive: true });
+    window.addEventListener('pageshow', syncWithScroll);
 
-    <div class="ask-questions" data-ask-faq>
-      {visitorQuestions.map(({ question, answer, links }) => (
-        <details name="ask-mission-questions">
-          <summary>
-            <span>{question}</span>
-            <span class="ask-question-icon" aria-hidden="true"></span>
-          </summary>
-          <div class="ask-answer">
-            <p>{answer}</p>
-            <div class="mt-1.5 flex flex-wrap items-center gap-x-4">
-              {links.map(({ label, href }) => (
-                <a href={href} class="link text-sm">{label}<span aria-hidden="true">↗</span></a>
-              ))}
-            </div>
-          </div>
-        </details>
-      ))}
-    </div>
-  </div>
+    const script = document.createElement('script');
+    script.src = 'https://missionchat.dougroutledge.com/widget.js';
+    script.dataset.api = new URL(script.src).origin;
+    script.dataset.title = 'MISSION Assistant';
 
-  <footer class="ask-footer">
-    <form data-ask-form hidden>
-      <p id="ask-suggested-topics" class="mb-1 text-xs font-extrabold text-muted">Suggested topics</p>
-      <div class="ask-topics" aria-labelledby="ask-suggested-topics" role="group">
-        {visitorQuestions.map(({ id, topic }) => (
-          <button type="button" data-ask-topic={id}>{topic}</button>
-        ))}
-      </div>
-      <div class="ask-composer">
-        <label for="ask-mission-question" class="sr-only">Your question</label>
-        <input id="ask-mission-question" name="question" placeholder="Type a question…" maxlength="240" autocomplete="off" enterkeyhint="send" required />
-        <button type="submit">Send</button>
-      </div>
-    </form>
-    <div class="ask-handoff">
-      <a href={church.phoneHref} class="link text-sm">Call {church.phone}</a>
-      <a href={church.links.contact} data-ask-contact class="link text-sm">Contact the church <span aria-hidden="true">↗</span></a>
-    </div>
-  </footer>
-</section>
+    function observePanel() {
+      stamp.setAttribute('aria-haspopup', 'dialog');
+      const host = document.getElementById('mission-rag-widget-host');
+      const panel = host?.shadowRoot?.querySelector<HTMLElement>('[part="panel"]');
+      if (!panel) return;
+
+      let wasOpen = false;
+      const syncPanel = () => {
+        const open = panel.classList.contains('open');
+        const returnFocus = wasOpen && !open && document.activeElement === host;
+        panel.inert = !open;
+        stamp.hidden = open;
+        stamp.setAttribute('aria-expanded', String(open));
+        if (returnFocus) stamp.focus({ preventScroll: true });
+        wasOpen = open;
+      };
+      syncPanel();
+      new MutationObserver(syncPanel).observe(panel, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    const ready = new Promise<MissionChat | undefined>((resolve) => {
+      const timeout = window.setTimeout(() => resolve(undefined), 5000);
+      script.addEventListener('load', () => {
+        window.clearTimeout(timeout);
+        const chat = getChat();
+        if (chat) observePanel();
+        resolve(chat);
+      }, { once: true });
+      script.addEventListener('error', () => {
+        window.clearTimeout(timeout);
+        resolve(undefined);
+      }, { once: true });
+      document.head.append(script);
+    });
+
+    stamp.addEventListener('click', async (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (stamp.hasAttribute('aria-busy')) return;
+
+      stamp.setAttribute('aria-busy', 'true');
+      const chat = getChat() ?? await ready;
+      stamp.removeAttribute('aria-busy');
+      if (chat) chat.open();
+      else window.location.assign(stamp.href);
+    });
+  }
+</script>
 
 <style>
-  @reference "../styles/global.css";
-
-  .ask-launcher {
+  .ask-stamp {
     position: fixed;
     z-index: 15;
     inset-inline-end: max(1rem, env(safe-area-inset-right));
     inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    display: inline-flex;
+    align-items: center;
+    height: 46px;
+    padding: 5px;
+    border: 1px solid var(--color-edge);
+    border-radius: 23px;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font: 800 0.94rem var(--font-display);
   }
 
-  .ask-trigger {
-    @apply hidden cursor-pointer shadow-lg;
+  .ask-stamp[hidden] { display: none; }
+  .ask-stamp[aria-busy="true"] { cursor: progress; }
+
+  .ask-label { display: grid; grid-template-columns: 1fr; }
+  .ask-label > span { min-width: 0; overflow: hidden; white-space: nowrap; }
+  .ask-label > span > span { display: block; padding-inline: 10px 8px; }
+  .ask-stamp[data-compact]:not(:focus-visible) .ask-label { grid-template-columns: 0fr; opacity: 0; }
+
+  .ask-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--color-gold);
+    color: var(--color-on-gold);
   }
 
-  .ask-launcher :is(.ask-trigger, .ask-contact-fallback) {
-    --ask-icon-fill: light-dark(var(--color-sand), var(--color-gold));
-    background-color: var(--ask-icon-fill);
-    border-color: light-dark(var(--color-edge), var(--color-gold));
-    color: light-dark(var(--color-ink), var(--color-on-gold));
-  }
-  .ask-launcher :is(.ask-trigger, .ask-contact-fallback):hover {
-    --ask-icon-fill: light-dark(var(--color-card), var(--color-gold-hover));
-    border-color: light-dark(var(--color-ink), var(--color-gold-hover));
-  }
-  .ask-launcher :focus-visible { outline-color: var(--color-ink); }
-
-  @supports selector(:popover-open) {
-    .ask-trigger { display: inline-flex; }
-    .ask-contact-fallback { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .ask-stamp:hover .ask-mark { background-color: var(--color-gold-hover); }
   }
 
-  .ask-panel {
-    display: none;
-    position: fixed;
-    inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
-    inset-block-end: calc(max(1rem, env(safe-area-inset-bottom)) + var(--ask-keyboard-inset, 0px));
-    width: min(24rem, calc(100vw - max(1rem, env(safe-area-inset-right)) - max(1rem, env(safe-area-inset-left))));
-    --ask-panel-height: min(36rem, calc(var(--ask-visible-height, 100dvh) - max(1rem, env(safe-area-inset-bottom)) - max(1rem, env(safe-area-inset-top))));
-    max-height: var(--ask-panel-height);
-    margin: 0;
-    overflow: hidden;
-    @apply rounded-[1.5rem] border border-ink/20 bg-shell text-ink shadow-2xl;
+  @media (prefers-reduced-motion: no-preference) {
+    .ask-label { transition: grid-template-columns var(--hover-enter, 220ms ease-out), opacity 150ms ease-out; }
+    .ask-mark { transition: background-color 150ms ease-out; }
   }
 
-  .ask-panel:popover-open { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-  .ask-panel[data-chat-ready] { height: var(--ask-panel-height); }
-
-  .ask-header {
-    @apply flex items-center justify-between gap-2 border-b border-line bg-sand px-4 py-2.5 sm:px-5;
+  :global(#mission-rag-widget-host::part(launcher)) { display: none; }
+  :global(#mission-rag-widget-host) {
+    --mission-accent: var(--color-gold);
+    --mission-accent-hover: var(--color-gold-hover);
+    --mission-on-accent: var(--color-on-gold);
+    --mission-font: var(--font-sans);
+    --mission-display-font: var(--font-display);
   }
-
-  .ask-title { @apply flex min-w-0 items-center gap-2.5; }
-  .ask-close {
-    @apply grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-2xl leading-none hover:bg-ink/10;
-  }
-
-  .ask-icon {
-    position: relative;
-    display: block;
-    width: 1.1rem;
-    height: 0.88rem;
-    flex-shrink: 0;
-    border: 1.5px solid currentColor;
-    border-radius: 0.36rem;
-    margin-bottom: 0.15rem;
-  }
-
-  .ask-icon::after {
-    content: "";
-    position: absolute;
-    left: 0.15rem;
-    bottom: -0.22rem;
-    width: 0.36rem;
-    height: 0.35rem;
-    border-bottom: 1.5px solid currentColor;
-    border-left: 1.5px solid currentColor;
-    background: var(--ask-icon-fill, var(--color-sand));
-    transform: skewY(-33deg);
-  }
-
-  .ask-header { --ask-icon-fill: var(--color-sand); }
-
-  .ask-content {
-    @apply overflow-y-auto overscroll-contain px-4 py-4 sm:px-5;
-    scrollbar-width: thin;
-  }
-
-  .ask-welcome { @apply rounded-2xl rounded-tl-sm bg-sand px-4 py-3; }
-  .ask-questions { @apply mt-3 grid gap-2; }
-  .ask-questions summary {
-    @apply flex min-h-11 items-center justify-between gap-4 rounded-xl border border-edge bg-shell px-3 py-2 text-sm font-extrabold hover:bg-sand;
-  }
-
-  .ask-question-icon {
-    @apply relative size-3 shrink-0 text-gold-dark;
-  }
-
-  .ask-question-icon::before, .ask-question-icon::after {
-    position: absolute;
-    inset: 50% 0 auto;
-    height: 1.5px;
-    background: currentColor;
-    content: "";
-  }
-
-  .ask-question-icon::after { transform: rotate(90deg); }
-  .ask-questions details[open] .ask-question-icon::after { visibility: hidden; }
-  .ask-questions details[open] summary { @apply border-gold-dark/25 bg-sand/55; }
-  .ask-answer { @apply mt-2 rounded-2xl rounded-tl-sm bg-sand px-3 py-2.5 text-sm leading-relaxed text-muted; }
-  .ask-footer { @apply border-t border-line bg-paper px-4 pt-3 pb-1 sm:px-5; }
-  .ask-handoff { @apply flex flex-wrap items-center gap-x-5; }
-  .ask-topics { @apply flex flex-wrap gap-1.5 pb-3; }
-  .ask-topics button {
-    @apply min-h-11 cursor-pointer rounded-full border border-edge bg-shell px-3 text-xs font-extrabold hover:border-gold-dark/40 hover:bg-sand;
-  }
-  .ask-panel[data-chat-compact] .ask-topics {
-    @apply flex-nowrap overflow-x-auto px-1;
-    scrollbar-width: thin;
-  }
-  .ask-panel[data-chat-compact] .ask-topics button { @apply shrink-0; }
-  .ask-composer { @apply flex min-w-0 gap-2; }
-  .ask-composer input {
-    @apply min-h-12 min-w-0 flex-1 rounded-full border border-edge bg-shell px-3.5 text-base text-ink placeholder:text-muted;
-  }
-  .ask-composer button { @apply btn min-h-12 cursor-pointer bg-ink px-4 text-shell hover:bg-ink/85; }
-
-  .ask-transcript :global(.ask-turn) { @apply mt-3 grid gap-2; }
-  .ask-transcript :global(.ask-visitor) {
-    @apply ml-5 max-w-[90%] justify-self-end rounded-2xl rounded-tr-sm bg-sand px-3.5 py-2.5 text-sm font-bold text-ink wrap-anywhere;
-  }
-  .ask-transcript :global(.ask-reply) {
-    @apply mr-5 justify-self-start rounded-2xl rounded-tl-sm bg-sand px-3.5 py-2.5 text-sm leading-relaxed text-muted;
-  }
-  .ask-transcript :global(.ask-reply-links) { @apply mt-1 flex flex-wrap gap-x-3; }
 </style>
-
-<script>
-  import { findVisitorAnswer, visitorQuestions } from '../data/askMission';
-
-  const panel = document.querySelector<HTMLElement>('#ask-mission');
-  const form = panel?.querySelector<HTMLFormElement>('[data-ask-form]');
-  const input = form?.querySelector<HTMLInputElement>('#ask-mission-question');
-  const content = panel?.querySelector<HTMLElement>('.ask-content');
-  const transcript = panel?.querySelector<HTMLElement>('[data-ask-transcript]');
-  const faq = panel?.querySelector<HTMLElement>('[data-ask-faq]');
-  const contact = panel?.querySelector<HTMLAnchorElement>('[data-ask-contact]');
-
-  if (panel && form && input && content && transcript && faq && contact) {
-    const viewport = window.visualViewport;
-    const fallback = {
-      answer: 'For that question, the church team is the best place to start. You can call or send a message below.',
-      links: [{ label: 'Contact the church', href: contact.href }],
-    };
-
-    const addTurn = (question: string, topic?: typeof visitorQuestions[number]) => {
-      const response = topic ?? findVisitorAnswer(question) ?? fallback;
-      const turn = document.createElement('div');
-      turn.className = 'ask-turn';
-
-      const visitor = document.createElement('p');
-      visitor.className = 'ask-visitor';
-      visitor.textContent = question;
-
-      const reply = document.createElement('div');
-      reply.className = 'ask-reply';
-      const answer = document.createElement('p');
-      answer.textContent = response.answer;
-      const links = document.createElement('div');
-      links.className = 'ask-reply-links';
-      for (const { label, href } of response.links) {
-        const link = document.createElement('a');
-        link.href = href;
-        link.className = 'link text-sm';
-        link.textContent = label;
-        links.append(link);
-      }
-      reply.append(answer, links);
-      turn.append(visitor, reply);
-      transcript.append(turn);
-
-      const turnBox = turn.getBoundingClientRect();
-      const contentBox = content.getBoundingClientRect();
-      content.scrollTop += Math.max(0, Math.min(
-        turnBox.top - contentBox.top - 12,
-        turnBox.bottom - contentBox.bottom + 12,
-      ));
-    };
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const question = input.value.trim();
-      if (!question) return;
-      addTurn(question);
-      input.value = '';
-      input.focus({ preventScroll: true });
-    });
-
-    for (const button of form.querySelectorAll<HTMLButtonElement>('[data-ask-topic]')) {
-      button.addEventListener('click', () => {
-        const topic = visitorQuestions.find(topic => topic.id === button.dataset.askTopic);
-        if (topic) addTurn(topic.question, topic);
-      });
-    }
-
-    function fitVisibleViewport() {
-      if (!viewport || !panel?.matches(':popover-open')) return;
-      const keyboardInset = Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop);
-      panel.style.setProperty('--ask-keyboard-inset', `${keyboardInset}px`);
-      panel.style.setProperty('--ask-visible-height', `${viewport.height}px`);
-      panel.toggleAttribute('data-chat-compact', viewport.height < 440);
-    }
-
-    panel.addEventListener('toggle', fitVisibleViewport);
-    viewport?.addEventListener('resize', fitVisibleViewport, { passive: true });
-    viewport?.addEventListener('scroll', fitVisibleViewport, { passive: true });
-
-    faq.hidden = true;
-    form.hidden = false;
-    panel.dataset.chatReady = '';
-  }
-</script>

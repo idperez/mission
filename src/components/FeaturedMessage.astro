@@ -8,14 +8,15 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${message.videoId}?auto
 <section id="messages" tabindex="-1" aria-labelledby="message-heading" class="message-band scroll-mt-5 py-10 text-on-night sm:py-14">
   <div class="container-x grid items-center gap-6 md:grid-cols-[minmax(0,.9fr)_minmax(0,1.25fr)] md:gap-[clamp(2rem,4vw,3.5rem)]">
     <div class="message-copy">
-      <p class="eyebrow text-white/80">Featured message</p>
+      <p class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-white/80">
+        <span class="font-semibold">Featured message</span>
+        <time datetime={message.date}>{message.displayDate}</time>
+      </p>
       <h2 id="message-heading" class="journal-title mt-3">{message.title}</h2>
       <p class="mt-4 font-display text-xl font-extrabold sm:text-2xl">{message.speaker}</p>
       <p class="mt-1 text-sm font-bold text-white/80">{message.speakerRole}</p>
       <p class="mt-5 text-lg leading-relaxed">{message.description}</p>
-      <p class="mt-2 text-sm text-white/80">
-        {message.series} <span aria-hidden="true">·</span> <time datetime={message.date}>{message.displayDate}</time>
-      </p>
+      <p class="mt-2 text-sm text-white/80">{message.series}</p>
       <div class="mt-4 flex flex-wrap items-center gap-x-5">
         <a href={church.links.messages} class="link text-on-night hover:decoration-current">Browse all messages</a>
         <a href={message.link} data-message-fallback hidden class="link text-on-night hover:decoration-current">Watch on MISSION’s site</a>
@@ -42,9 +43,6 @@ const embedUrl = `https://www.youtube-nocookie.com/embed/${message.videoId}?auto
         <span class="absolute bottom-4 left-4 grid size-13 place-items-center rounded-full bg-gold text-on-gold shadow-lg sm:bottom-6 sm:left-6 sm:size-19" data-hover-icon aria-hidden="true">
           <svg viewBox="0 0 24 24" class="ml-1 size-6 sm:size-8" fill="currentColor">
             <path d="M6 4.6a.9.9 0 0 1 1.37-.77l13 7.4a.88.88 0 0 1 0 1.54l-13 7.4A.9.9 0 0 1 6 19.4z" />
-          </svg>
-          <svg viewBox="0 0 90 90" fill="none" class="pointer-events-none absolute -inset-2 size-[calc(100%+1rem)] text-on-night sm:-inset-2.5 sm:size-[calc(100%+1.25rem)]">
-            <path d="M67 9C43-3 14 11 7 31c-8 23 2 46 25 52 23 7 49-7 53-30 4-18-5-34-18-40M20 78c14 8 29 10 41 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           </svg>
         </span>
       </a>

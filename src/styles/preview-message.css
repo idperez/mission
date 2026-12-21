@@ -40,16 +40,9 @@
   font-size: clamp(2.6rem, 5vw, 4rem);
 }
 #messages[data-layout="screening"] .message-copy :is(p, .link) { color: #fffaf0; }
-#messages[data-layout="screening"] .eyebrow::before {
-  background: var(--color-gold);
-}
 #messages[data-layout="screening"] [data-hover-icon] {
   background: var(--color-gold);
   color: var(--color-on-gold);
-}
-#messages[data-layout="screening"] [data-hover-icon] svg:last-child,
-#messages[data-layout="compact"] [data-hover-icon] svg:last-child {
-  display: none;
 }
 
 #messages[data-layout="compact"] {
