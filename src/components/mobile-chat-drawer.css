@@ -39,6 +39,34 @@
 }
 .chat-drawer-sheet[data-vaul-drawer] { touch-action: pan-y; }
 
+/* Keep the same focused input mounted while taking the dialog out of Vaul's
+   translated position. The whole page canvas backs translucent iOS controls. */
+html:has(.chat-drawer-sheet[data-typing]),
+html:has(.chat-drawer-sheet[data-typing]) body,
+.chat-drawer-frame:has(.chat-drawer-sheet[data-typing]) { background: var(--color-shell); }
+body:has(.chat-drawer-sheet[data-typing]) > :not(.chat-drawer-frame) { opacity: 0; }
+.chat-drawer-sheet[data-typing] {
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  will-change: auto;
+  border-radius: 0;
+}
+.chat-drawer-sheet[data-typing] .chat-drawer-interior {
+  height: 100%;
+  transition: none;
+}
+.chat-drawer-done {
+  flex: none;
+  min-height: 44px;
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0;
+  background: var(--color-night);
+  color: var(--color-on-night);
+  text-align: end;
+  font-weight: 700;
+}
+.chat-drawer-done:focus-visible { outline-offset: -4px; }
+
 .chat-drawer-interior {
   display: flex;
   flex-direction: column;

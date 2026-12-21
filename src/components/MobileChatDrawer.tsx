@@ -38,6 +38,7 @@ function WidgetSlot({ host, panel }: Pick<ChatSheetProps, 'host' | 'panel'>) {
 function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps) {
   const [height, setHeight] = useState(layer.clientHeight);
   const [expanded, setExpanded] = useState(false);
+  const [typing, setTyping] = useState(false);
   const pressY = useRef(0);
   const moved = useRef(false);
   const handle = useRef<HTMLDivElement>(null);
@@ -46,16 +47,77 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
   // visible viewport so the composer stays above the phone keyboard.
   const stops = useMemo(() => [Math.round(height * .8) + 'px', Math.round(height * .96) + 'px'], [height]);
   useLayoutEffect(() => {
-    const observer = new ResizeObserver(() => {
-      setHeight(layer.clientHeight);
-      if (host.shadowRoot?.activeElement?.matches('input')) setExpanded(true);
-    });
+    const observer = new ResizeObserver(() => setHeight(layer.clientHeight));
     observer.observe(layer);
     return () => observer.disconnect();
-  }, [host, layer]);
+  }, [layer]);
   useLayoutEffect(() => {
-    if (open) setExpanded(false);
-  }, [open]);
+    setExpanded(false);
+    setTyping(false);
+    if (!open) return;
+    const input = panel.querySelector<HTMLInputElement>('[part="input"]');
+    if (!input) return;
+    const viewport = window.visualViewport;
+    const visibleHeight = () => viewport?.height ?? window.innerHeight;
+    let editing = false;
+    let keyboardSeen = false;
+    let restingHeight = visibleHeight();
+    let width = window.innerWidth;
+    const start = () => {
+      if (editing) return;
+      editing = true;
+      keyboardSeen = false;
+      setTyping(true);
+      setExpanded(false);
+    };
+    const finish = () => {
+      editing = false;
+      keyboardSeen = false;
+      setTyping(false);
+      if (host.shadowRoot?.activeElement === input) input.blur();
+    };
+    const resize = () => {
+      if (viewport && viewport.scale !== 1) return;
+      if (window.innerWidth !== width) {
+        width = window.innerWidth;
+        restingHeight = layer.parentElement!.clientHeight;
+      }
+      const lostHeight = restingHeight - visibleHeight();
+      if (!editing) {
+        if (host.shadowRoot?.activeElement !== input) {
+          restingHeight = visibleHeight();
+          return;
+        }
+        if (lostHeight <= 120) return;
+        start();
+      }
+      // The keyboard's native dismiss control can restore the viewport without
+      // blurring the input. Allow for the address bar settling at a new height.
+      if (lostHeight > 120) keyboardSeen = true;
+      if (keyboardSeen && lostHeight < 80) finish();
+    };
+    const blur = () => {
+      if (editing && !keyboardSeen) finish();
+    };
+    // The provider also calls focus() when a streamed reply finishes. Only a
+    // tap, text entry, or an opening keyboard should start a typing session.
+    const rememberHeight = () => {
+      if (!editing) restingHeight = visibleHeight();
+    };
+    input.addEventListener('focus', rememberHeight);
+    input.addEventListener('click', start);
+    input.addEventListener('beforeinput', start);
+    input.addEventListener('blur', blur);
+    const resizeTarget = viewport ?? window;
+    resizeTarget.addEventListener('resize', resize);
+    return () => {
+      input.removeEventListener('focus', rememberHeight);
+      input.removeEventListener('click', start);
+      input.removeEventListener('beforeinput', start);
+      input.removeEventListener('blur', blur);
+      resizeTarget.removeEventListener('resize', resize);
+    };
+  }, [open, panel, host, layer]);
 
   return <Drawer.Root open={open} onOpenChange={next => { if (!next) close(); }}
     container={layer} snapPoints={stops} activeSnapPoint={stops[expanded ? 1 : 0]}
@@ -63,7 +125,7 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
     snapToSequentialPoint handleOnly repositionInputs={false} fadeFromIndex={0}>
     <Drawer.Portal>
       <Drawer.Overlay className="chat-drawer-overlay" />
-      <Drawer.Content ref={sheet} className="chat-drawer-sheet" aria-describedby={undefined}
+      <Drawer.Content ref={sheet} className="chat-drawer-sheet" data-typing={open && typing || undefined} aria-describedby={undefined}
         onKeyDownCapture={event => {
           // Radix cannot see tabbable elements inside the provider's shadow root.
           if (event.key !== 'Tab') return;
@@ -71,12 +133,13 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
             .filter(el => !el.inert && el.getClientRects().length);
           const edge = event.shiftKey ? controls.at(-1) : controls[0];
           const exit = event.shiftKey ? controls[0] : controls.at(-1);
-          if (document.activeElement === handle.current && edge) {
+          const topControl = handle.current ?? sheet.current?.querySelector<HTMLButtonElement>('.chat-drawer-done');
+          if (document.activeElement === topControl && edge) {
             event.preventDefault();
             edge.focus();
           } else if (exit && host.shadowRoot?.activeElement === exit) {
             event.preventDefault();
-            handle.current?.focus();
+            topControl?.focus();
           }
         }}
         onOpenAutoFocus={event => { event.preventDefault(); handle.current?.focus({ preventScroll: true }); }}
@@ -94,7 +157,11 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
           }}
           onPointerUp={() => sheet.current?.style.removeProperty('--drag-height')}
           onPointerCancel={() => sheet.current?.style.removeProperty('--drag-height')}>
-          <Drawer.Handle ref={handle} className="chat-drawer-handle" preventCycle
+          {typing ? <button type="button" className="chat-drawer-done"
+            onClick={() => {
+              const input = panel.querySelector<HTMLInputElement>('[part="input"]');
+              input?.blur();
+            }}>Done typing</button> : <Drawer.Handle ref={handle} className="chat-drawer-handle" preventCycle
             role="button" aria-hidden={false} tabIndex={0} aria-expanded={expanded}
             aria-label={expanded ? 'Collapse chat' : 'Expand chat'}
             onPointerDownCapture={event => { pressY.current = event.clientY; moved.current = false; }}
@@ -111,7 +178,7 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
                 event.preventDefault();
                 setExpanded(!expanded);
               }
-            }} />
+            }} />}
           <WidgetSlot host={host} panel={panel} />
         </div>
       </Drawer.Content>
