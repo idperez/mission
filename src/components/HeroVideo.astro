@@ -1,5 +1,5 @@
 ---
-const video = 'https://player.vimeo.com/video/1191628346?controls=1&play_button_position=center&title=0&byline=0&portrait=0&muted=1&loop=1&playsinline=1&dnt=1';
+const video = 'https://player.vimeo.com/video/1191628346?background=1&autoplay=1&muted=1&loop=1&playsinline=1&dnt=1';
 ---
 
 <div class="relative isolate mr-2.5 mb-2.5 sm:mr-3 sm:mb-3">
@@ -21,8 +21,8 @@ const video = 'https://player.vimeo.com/video/1191628346?controls=1&play_button_
       class="absolute inset-0 size-full object-cover"
       data-video-poster
     />
-    <button type="button" data-video-toggle hidden class="video-toggle" aria-label="Pause welcome video">
-      <span aria-hidden="true">❚❚</span>
+    <button type="button" data-video-toggle hidden class="video-toggle" aria-label="Play welcome video">
+      <span aria-hidden="true">▶</span>
     </button>
     <a href="https://missionaz.org/#videoToHeading-374" data-video-fallback hidden class="video-toggle">
       Watch on MISSION’s site <span aria-hidden="true">↗</span>
@@ -36,18 +36,12 @@ const video = 'https://player.vimeo.com/video/1191628346?controls=1&play_button_
   .video-viewport { container-type: size; }
   .video-viewport :global(iframe) {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-  }
-  .video-viewport[data-playing] :global(iframe) {
-    inset: auto;
     top: 50%;
     left: 50%;
     width: max(100cqw, 177.78cqh);
     height: max(100cqh, 56.25cqw);
     transform: translate(-50%, -50%);
+    border: 0;
     pointer-events: none;
   }
   .video-toggle {
@@ -66,63 +60,91 @@ const video = 'https://player.vimeo.com/video/1191628346?controls=1&play_button_
     fallback: HTMLAnchorElement,
     source: string,
   ) {
+    let player: Player | undefined;
+    let state: 'idle' | 'loading' | 'playing' | 'paused' = 'idle';
+    let timeout: number | undefined;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const url = new URL(source);
-    const autoplay = !reducedMotion.matches && !connection?.saveData;
-    url.searchParams.set('autoplay', autoplay ? '1' : '0');
-    if (!autoplay) url.searchParams.set('preload', 'none');
 
-    const iframe = document.createElement('iframe');
-    iframe.src = url.href;
-    iframe.title = 'MISSION Community Church welcome video';
-    iframe.allow = 'autoplay';
-    iframe.tabIndex = -1;
-    mount.append(iframe);
-    const player = new Player(iframe);
-
-    // A slow connection can still recover. Keep the original iframe mounted.
-    const slowLoad = window.setTimeout(() => { fallback.hidden = false; }, 8_000);
-
-    function showPlayer(playing: boolean) {
-      window.clearTimeout(slowLoad);
-      const hadPlayerFocus = document.activeElement === iframe || document.activeElement === toggle
-        || document.activeElement === fallback;
-      poster.hidden = true;
-      fallback.hidden = true;
-      toggle.hidden = !playing;
-      mount.toggleAttribute('data-playing', playing);
-      // A paused player needs a direct tap inside its own frame on mobile.
-      iframe.tabIndex = playing ? -1 : 0;
-      if (hadPlayerFocus) (playing ? toggle : iframe).focus({ preventScroll: true });
+    function showPause(pause: boolean) {
+      toggle.setAttribute('aria-label', pause ? 'Pause welcome video' : 'Play welcome video');
+      toggle.textContent = pause ? '❚❚' : '▶';
     }
 
-    function unavailable() {
-      window.clearTimeout(slowLoad);
-      const hadPlayerFocus = document.activeElement === toggle || document.activeElement === iframe;
-      fallback.hidden = false;
+    function reset(unavailable = false) {
+      window.clearTimeout(timeout);
+      void player?.destroy().catch(() => {});
+      player = undefined;
+      state = 'idle';
       poster.hidden = false;
-      toggle.hidden = true;
-      iframe.tabIndex = -1;
-      if (hadPlayerFocus) fallback.focus({ preventScroll: true });
+      showPause(false);
+
+      const hadFocus = document.activeElement === toggle;
+      toggle.hidden = unavailable;
+      fallback.hidden = !unavailable;
+      if (unavailable && hadFocus) fallback.focus();
     }
 
-    player.on('playing', () => showPlayer(true));
-    player.on('pause', () => showPlayer(false));
-    player.on('error', (error) => {
-      if (error.name === 'NotAllowedError') showPlayer(false);
-      else unavailable();
-    });
-    player.ready().then(() => {
-      if (!mount.hasAttribute('data-playing')) showPlayer(false);
-    }).catch(unavailable);
+    function start(manual: boolean) {
+      const iframe = document.createElement('iframe');
+      iframe.src = source;
+      iframe.title = 'MISSION Community Church welcome video';
+      iframe.allow = 'autoplay';
+      iframe.tabIndex = -1;
+      iframe.setAttribute('aria-hidden', 'true');
+      mount.append(iframe);
 
+      const activePlayer = new Player(iframe);
+      player = activePlayer;
+      state = 'loading';
+      showPause(true);
+      let ready = false;
+
+      activePlayer.ready().then(() => { ready = true; }).catch(() => {
+        if (player === activePlayer) reset(true);
+      });
+      activePlayer.on('timeupdate', ({ seconds }) => {
+        if (player !== activePlayer || state !== 'loading' || seconds <= 0) return;
+        window.clearTimeout(timeout);
+        state = 'playing';
+        poster.hidden = true;
+        showPause(true);
+      });
+      activePlayer.on('pause', () => {
+        if (player !== activePlayer || state !== 'playing') return;
+        state = 'paused';
+        showPause(false);
+      });
+      activePlayer.on('error', () => {
+        if (player === activePlayer) reset(true);
+      });
+      timeout = window.setTimeout(() => reset(manual || !ready), 8_000);
+    }
+
+    toggle.hidden = false;
     toggle.addEventListener('click', () => {
-      void player.pause().catch(() => showPlayer(false));
+      if (state === 'loading') {
+        reset();
+      } else if (player) {
+        const activePlayer = player;
+        const pause = state === 'playing';
+        const action = pause ? activePlayer.pause() : activePlayer.play();
+        action.then(() => {
+          if (player !== activePlayer) return;
+          state = pause ? 'paused' : 'playing';
+          showPause(!pause);
+        }).catch(() => {
+          if (player === activePlayer) reset();
+        });
+      } else {
+        start(true);
+      }
     });
+
     reducedMotion.addEventListener('change', (event) => {
-      if (event.matches) void player.pause().catch(() => showPlayer(false));
+      if (event.matches && player) reset();
     });
+    if (!reducedMotion.matches && !connection?.saveData) start(false);
   }
 
   const hero = document.querySelector<HTMLElement>('#welcome-video');
