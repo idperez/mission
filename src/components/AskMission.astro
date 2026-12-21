@@ -15,6 +15,7 @@ import { church } from '../data/church';
 <script>
   interface MissionChat {
     open(): void;
+    close(): void;
   }
 
   const launcher = document.querySelector<HTMLAnchorElement>('[data-ask-stamp]');
@@ -22,6 +23,32 @@ import { church } from '../data/church';
 
   if (launcher) {
     const stamp = launcher;
+    const mobile = matchMedia('(max-width: 540px), (pointer: coarse) and (max-height: 540px) and (max-width: 1000px)');
+    let drawerModule: Promise<typeof import('./MobileChatDrawer') | undefined> | undefined;
+    function loadDrawer() {
+      return drawerModule ??= import('./MobileChatDrawer').catch(() => {
+        drawerModule = undefined;
+        return undefined;
+      });
+    }
+    const viewport = window.visualViewport;
+    const page = document.documentElement;
+    function fitViewport() {
+      if (!viewport || !mobile.matches || viewport.scale !== 1) {
+        page.style.removeProperty('--ask-view-top');
+        page.style.removeProperty('--ask-view-height');
+        stamp.style.removeProperty('--ask-bottom-inset');
+        return;
+      }
+      page.style.setProperty('--ask-view-top', viewport.offsetTop + 'px');
+      page.style.setProperty('--ask-view-height', viewport.height + 'px');
+      const bottomInset = Math.max(0, page.clientHeight - viewport.height - viewport.offsetTop);
+      stamp.style.setProperty('--ask-bottom-inset', bottomInset + 'px');
+    }
+    fitViewport();
+    viewport?.addEventListener('resize', fitViewport, { passive: true });
+    viewport?.addEventListener('scroll', fitViewport, { passive: true });
+    mobile.addEventListener('change', fitViewport);
     const syncWithScroll = () => stamp.toggleAttribute('data-compact', window.scrollY > 0);
     syncWithScroll();
     window.addEventListener('scroll', syncWithScroll, { passive: true });
@@ -36,19 +63,36 @@ import { church } from '../data/church';
       stamp.setAttribute('aria-haspopup', 'dialog');
       const host = document.getElementById('mission-rag-widget-host');
       const panel = host?.shadowRoot?.querySelector<HTMLElement>('[part="panel"]');
-      if (!panel) return;
+      if (!host || !panel) return;
 
+      fitViewport();
+      const input = panel.querySelector<HTMLInputElement>('[part="input"]');
+      if (input) input.enterKeyHint = 'send';
+      panel.querySelectorAll('[part="header"] button').forEach(button => button.part.add('header-action'));
+      let drawer: ReturnType<typeof import('./MobileChatDrawer').createChatDrawer> | undefined;
       let wasOpen = false;
-      const syncPanel = () => {
+      const syncPanel = async () => {
         const open = panel.classList.contains('open');
-        const returnFocus = wasOpen && !open && document.activeElement === host;
+        const mobileOpen = mobile.matches && open;
         panel.inert = !open;
         stamp.hidden = open;
         stamp.setAttribute('aria-expanded', String(open));
-        if (returnFocus) stamp.focus({ preventScroll: true });
+        if (wasOpen && !open && !drawer) stamp.focus({ preventScroll: true });
         wasOpen = open;
+        if (mobileOpen && !drawer) {
+          const module = await loadDrawer();
+          if (!module || !mobile.matches || !panel.classList.contains('open')) return;
+          drawer ??= module.createChatDrawer(host, panel, stamp, () => getChat()?.close());
+        }
+        if (!mobile.matches && drawer) {
+          drawer.destroy();
+          drawer = undefined;
+        } else {
+          drawer?.setOpen(mobileOpen);
+        }
       };
       syncPanel();
+      mobile.addEventListener('change', syncPanel);
       new MutationObserver(syncPanel).observe(panel, { attributes: true, attributeFilter: ['class'] });
     }
 
@@ -74,9 +118,22 @@ import { church } from '../data/church';
 
       stamp.setAttribute('aria-busy', 'true');
       const chat = getChat() ?? await ready;
+      if (chat && mobile.matches) await loadDrawer();
       stamp.removeAttribute('aria-busy');
-      if (chat) chat.open();
-      else window.location.assign(stamp.href);
+      if (!chat) {
+        window.location.assign(stamp.href);
+        return;
+      }
+      if (mobile.matches) {
+        // The widget focuses its input after opening. Let visitors read the
+        // suggestions before bringing up the software keyboard.
+        const input = document.getElementById('mission-rag-widget-host')?.shadowRoot?.querySelector('input[part="input"]');
+        if (input instanceof HTMLInputElement) {
+          input.inert = true;
+          window.setTimeout(() => { input.inert = false; }, 200);
+        }
+      }
+      chat.open();
     });
   }
 </script>
@@ -100,6 +157,7 @@ import { church } from '../data/church';
 
   .ask-stamp[hidden] { display: none; }
   .ask-stamp[aria-busy="true"] { cursor: progress; }
+  .ask-stamp { touch-action: manipulation; user-select: none; }
 
   .ask-label { display: grid; grid-template-columns: 1fr; }
   .ask-label > span { min-width: 0; overflow: hidden; white-space: nowrap; }
@@ -133,5 +191,50 @@ import { church } from '../data/church';
     --mission-on-accent: var(--color-on-gold);
     --mission-font: var(--font-sans);
     --mission-display-font: var(--font-display);
+  }
+
+  @media (max-width: 540px), (pointer: coarse) and (max-height: 540px) and (max-width: 1000px) {
+    .ask-stamp {
+      inset-block-end: calc(var(--ask-bottom-inset, 0px) + max(12px, env(safe-area-inset-bottom)));
+      inset-inline-end: max(12px, env(safe-area-inset-right));
+    }
+
+    :global(#mission-rag-widget-host::part(panel)) {
+      inset: var(--ask-view-top, 0px) 0 auto;
+      width: 100%;
+      max-width: none;
+      height: var(--ask-view-height, 100dvh);
+      max-height: none;
+      border-radius: 0;
+      padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+    }
+    :global(.chat-drawer-slot > #mission-rag-widget-host) { display: block; height: 100%; }
+    :global(.chat-drawer-slot > #mission-rag-widget-host::part(panel)) {
+      position: static;
+      height: 100%;
+      opacity: 1;
+      transform: none;
+      transition: none;
+      box-shadow: none;
+    }
+    :global(#mission-rag-widget-host::part(header)) {
+      flex: none;
+      padding-top: 6px;
+    }
+    :global(#mission-rag-widget-host::part(messages)) {
+      min-height: 0;
+      overscroll-behavior-y: contain;
+      scroll-behavior: auto;
+    }
+    :global(#mission-rag-widget-host::part(composer)) {
+      flex: none;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
+    }
+    :global(#mission-rag-widget-host::part(input)) { min-width: 0; font-size: 16px; }
+    :global(#mission-rag-widget-host::part(header-action)),
+    :global(#mission-rag-widget-host::part(send)) { min-height: 44px; min-width: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(#mission-rag-widget-host::part(panel)) { transform: none; transition: none; }
   }
 </style>
