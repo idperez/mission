@@ -45,7 +45,7 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
   const sheet = useRef<HTMLDivElement>(null);
   // Vaul measures its portal container when the snap points change. Use the
   // visible viewport so the composer stays above the phone keyboard.
-  const stops = useMemo(() => [Math.round(height * .8) + 'px', Math.round(height * .96) + 'px'], [height]);
+  const stops = useMemo(() => [Math.round(height * .95) + 'px', height + 'px'], [height]);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(() => setHeight(layer.clientHeight));
     observer.observe(layer);
@@ -57,6 +57,9 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
     if (!open) return;
     const input = panel.querySelector<HTMLInputElement>('[part="input"]');
     if (!input) return;
+    const form = input.form;
+    const send = form?.querySelector<HTMLButtonElement>('[part="send"]');
+    let dismissAfterSend = false;
     const viewport = window.visualViewport;
     const visibleHeight = () => viewport?.height ?? window.innerHeight;
     let editing = false;
@@ -102,8 +105,24 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
     // The provider also calls focus() when a streamed reply finishes. Only a
     // tap, text entry, or an opening keyboard should start a typing session.
     const rememberHeight = () => {
+      if (dismissAfterSend && send && !send.disabled) {
+        // The provider re-enables Send and calls focus() as a reply finishes.
+        // Consume that focus before it can bring the software keyboard back.
+        dismissAfterSend = false;
+        input.blur();
+        return;
+      }
       if (!editing) restingHeight = visibleHeight();
     };
+    const submit = () => {
+      // Capture before the provider clears the submitted text.
+      if (!input.value.trim() || send?.disabled) return;
+      dismissAfterSend = true;
+      input.blur();
+    };
+    const allowEditing = () => { dismissAfterSend = false; };
+    form?.addEventListener('submit', submit, true);
+    input.addEventListener('pointerdown', allowEditing);
     input.addEventListener('focus', rememberHeight);
     input.addEventListener('click', start);
     input.addEventListener('beforeinput', start);
@@ -111,6 +130,8 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
     const resizeTarget = viewport ?? window;
     resizeTarget.addEventListener('resize', resize);
     return () => {
+      form?.removeEventListener('submit', submit, true);
+      input.removeEventListener('pointerdown', allowEditing);
       input.removeEventListener('focus', rememberHeight);
       input.removeEventListener('click', start);
       input.removeEventListener('beforeinput', start);
