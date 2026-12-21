@@ -58,11 +58,6 @@ const title = versions.find(version => version.id === view)?.title ?? 'Compare t
           </div>
         </div>
         <div class="film"><HeroVideo /></div>
-        <script is:inline>
-          // Each preview is an independent, muted player in the comparison.
-          const video = document.getElementById('welcome-video');
-          if (video) video.dataset.source += '&autopause=0';
-        </script>
       </main>
     )}
   </body>

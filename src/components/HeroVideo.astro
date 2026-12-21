@@ -1,15 +1,14 @@
----
-const video = 'https://player.vimeo.com/video/1191628346?background=1&autoplay=1&muted=1&loop=1&playsinline=1&dnt=1';
----
-
 <div class="relative isolate mr-2.5 mb-2.5 sm:mr-3 sm:mb-3">
   <div class="absolute inset-0 -z-10 translate-x-2.5 translate-y-2.5 rounded-[1.75rem] bg-accent-mark sm:translate-x-3 sm:translate-y-3 sm:rounded-[2.5rem]" aria-hidden="true"></div>
   <div
     id="welcome-video"
-    data-source={video}
     class="relative aspect-[5/4] w-full overflow-hidden rounded-[1.75rem] bg-night shadow-soft sm:rounded-[2.5rem] lg:aspect-[1.35]"
   >
-    <div class="video-viewport absolute inset-0" data-video-frame></div>
+    <video
+      class="absolute inset-0 size-full object-cover"
+      data-src="/videos/welcome-720.mp4"
+      muted playsinline loop preload="none" aria-hidden="true"
+    ></video>
     <img
       src="/images/welcome-840.webp"
       srcset="/images/welcome-560.webp 560w, /images/welcome-840.webp 840w, /images/welcome-1200.webp 1200w"
@@ -33,125 +32,51 @@ const video = 'https://player.vimeo.com/video/1191628346?background=1&autoplay=1
 <style>
   @reference "../styles/global.css";
 
-  .video-viewport { container-type: size; }
-  .video-viewport :global(iframe) {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: max(100cqw, 177.78cqh);
-    height: max(100cqh, 56.25cqw);
-    transform: translate(-50%, -50%);
-    border: 0;
-    pointer-events: none;
-  }
   .video-toggle {
     @apply absolute bottom-4 left-4 min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-night px-3.5 text-sm font-extrabold text-on-night ring-1 ring-white/50 hover:bg-black sm:right-5 sm:bottom-5 sm:left-auto;
   }
   .video-toggle:not([hidden]) { display: inline-flex; }
 </style>
 
-<script>
-  import Player from '@vimeo/player';
+<script is:inline>
+  (() => {
+    const hero = document.getElementById('welcome-video');
+    const video = hero.querySelector('video');
+    const poster = hero.querySelector('[data-video-poster]');
+    const toggle = hero.querySelector('[data-video-toggle]');
+    const fallback = hero.querySelector('[data-video-fallback]');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-  function setupVideo(
-    mount: HTMLElement,
-    poster: HTMLImageElement,
-    toggle: HTMLButtonElement,
-    fallback: HTMLAnchorElement,
-    source: string,
-  ) {
-    let player: Player | undefined;
-    let state: 'idle' | 'loading' | 'playing' | 'paused' = 'idle';
-    let timeout: number | undefined;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-
-    function showPause(pause: boolean) {
-      toggle.setAttribute('aria-label', pause ? 'Pause welcome video' : 'Play welcome video');
-      toggle.textContent = pause ? '❚❚' : '▶';
+    function syncControl() {
+      toggle.textContent = video.paused ? '▶' : '❚❚';
+      toggle.setAttribute('aria-label', video.paused ? 'Play welcome video' : 'Pause welcome video');
     }
 
-    function reset(unavailable = false) {
-      window.clearTimeout(timeout);
-      void player?.destroy().catch(() => {});
-      player = undefined;
-      state = 'idle';
-      poster.hidden = false;
-      showPause(false);
+    function play() {
+      if (!video.hasAttribute('src')) video.src = video.dataset.src;
+      // Call play directly from the tap when a phone requires a user gesture.
+      video.play().catch(syncControl);
+    }
 
+    video.addEventListener('play', syncControl);
+    video.addEventListener('pause', syncControl);
+    video.addEventListener('playing', () => { poster.hidden = true; });
+    video.addEventListener('error', () => {
       const hadFocus = document.activeElement === toggle;
-      toggle.hidden = unavailable;
-      fallback.hidden = !unavailable;
-      if (unavailable && hadFocus) fallback.focus();
-    }
-
-    function start(manual: boolean) {
-      const iframe = document.createElement('iframe');
-      iframe.src = source;
-      iframe.title = 'MISSION Community Church welcome video';
-      iframe.allow = 'autoplay';
-      iframe.tabIndex = -1;
-      iframe.setAttribute('aria-hidden', 'true');
-      mount.append(iframe);
-
-      const activePlayer = new Player(iframe);
-      player = activePlayer;
-      state = 'loading';
-      showPause(true);
-      let ready = false;
-
-      activePlayer.ready().then(() => { ready = true; }).catch(() => {
-        if (player === activePlayer) reset(true);
-      });
-      activePlayer.on('timeupdate', ({ seconds }) => {
-        if (player !== activePlayer || state !== 'loading' || seconds <= 0) return;
-        window.clearTimeout(timeout);
-        state = 'playing';
-        poster.hidden = true;
-        showPause(true);
-      });
-      activePlayer.on('pause', () => {
-        if (player !== activePlayer || state !== 'playing') return;
-        state = 'paused';
-        showPause(false);
-      });
-      activePlayer.on('error', () => {
-        if (player === activePlayer) reset(true);
-      });
-      timeout = window.setTimeout(() => reset(manual || !ready), 8_000);
-    }
+      poster.hidden = false;
+      toggle.hidden = true;
+      fallback.hidden = false;
+      if (hadFocus) fallback.focus();
+    });
+    toggle.addEventListener('click', () => {
+      if (video.paused) play();
+      else video.pause();
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) video.pause();
+    });
 
     toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      if (state === 'loading') {
-        reset();
-      } else if (player) {
-        const activePlayer = player;
-        const pause = state === 'playing';
-        const action = pause ? activePlayer.pause() : activePlayer.play();
-        action.then(() => {
-          if (player !== activePlayer) return;
-          state = pause ? 'paused' : 'playing';
-          showPause(!pause);
-        }).catch(() => {
-          if (player === activePlayer) reset();
-        });
-      } else {
-        start(true);
-      }
-    });
-
-    reducedMotion.addEventListener('change', (event) => {
-      if (event.matches && player) reset();
-    });
-    if (!reducedMotion.matches && !connection?.saveData) start(false);
-  }
-
-  const hero = document.querySelector<HTMLElement>('#welcome-video');
-  const mount = hero?.querySelector<HTMLElement>('[data-video-frame]');
-  const poster = hero?.querySelector<HTMLImageElement>('[data-video-poster]');
-  const toggle = hero?.querySelector<HTMLButtonElement>('[data-video-toggle]');
-  const fallback = hero?.querySelector<HTMLAnchorElement>('[data-video-fallback]');
-  const source = hero?.dataset.source;
-  if (mount && poster && toggle && fallback && source) setupVideo(mount, poster, toggle, fallback, source);
+    if (!reducedMotion.matches && !navigator.connection?.saveData) play();
+  })();
 </script>
