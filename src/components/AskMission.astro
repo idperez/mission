@@ -37,13 +37,10 @@ import { church } from '../data/church';
       if (!viewport || !mobile.matches || viewport.scale !== 1) {
         page.style.removeProperty('--ask-view-top');
         page.style.removeProperty('--ask-view-height');
-        stamp.style.removeProperty('--ask-bottom-inset');
         return;
       }
       page.style.setProperty('--ask-view-top', viewport.offsetTop + 'px');
       page.style.setProperty('--ask-view-height', viewport.height + 'px');
-      const bottomInset = Math.max(0, page.clientHeight - viewport.height - viewport.offsetTop);
-      stamp.style.setProperty('--ask-bottom-inset', bottomInset + 'px');
     }
     fitViewport();
     viewport?.addEventListener('resize', fitViewport, { passive: true });
@@ -195,7 +192,7 @@ import { church } from '../data/church';
 
   @media (max-width: 540px), (pointer: coarse) and (max-height: 540px) and (max-width: 1000px) {
     .ask-stamp {
-      inset-block-end: calc(var(--ask-bottom-inset, 0px) + max(12px, env(safe-area-inset-bottom)));
+      inset-block-end: max(12px, env(safe-area-inset-bottom));
       inset-inline-end: max(12px, env(safe-area-inset-right));
     }
 

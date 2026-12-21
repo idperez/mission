@@ -12,6 +12,9 @@ interface ChatSheetProps {
   close: () => void;
 }
 
+const restingFraction = .95;
+const dragSlop = 8;
+
 // Keep the provider's original DOM, including its draft, transcript and event listeners.
 function WidgetSlot({ host, panel }: Pick<ChatSheetProps, 'host' | 'panel'>) {
   const slot = useRef<HTMLDivElement>(null);
@@ -21,11 +24,36 @@ function WidgetSlot({ host, panel }: Pick<ChatSheetProps, 'host' | 'panel'>) {
     panel.removeAttribute('role');
     // The modal scroll lock sees only the shadow host. Keep transcript gestures
     // inside its scroll container, where CSS contains scroll at either edge.
-    const messages = panel.querySelector('[part="messages"]');
-    const keepScrollLocal = (event: Event) => event.stopPropagation();
+    const messages = panel.querySelector<HTMLElement>('[part="messages"]');
+    let readingHistory = false;
+    const showLatest = () => {
+      if (messages && !readingHistory) messages.scrollTop = messages.scrollHeight;
+    };
+    const keepScrollLocal = (event: Event) => {
+      event.stopPropagation();
+      readingHistory = true;
+    };
+    const trackScroll = () => {
+      if (messages && messages.scrollHeight - messages.clientHeight - messages.scrollTop <= 2) {
+        readingHistory = false;
+      }
+    };
+    // Measure after moving the widget. The provider scrolls as text arrives;
+    // the observer keeps the same end in view while the keyboard changes size.
+    const transcriptResize = new ResizeObserver(showLatest);
+    if (messages) {
+      transcriptResize.observe(messages);
+      messages.addEventListener('scroll', trackScroll, { passive: true });
+      showLatest();
+    }
+    const resumeOnSend = () => { readingHistory = false; };
+    panel.addEventListener('submit', resumeOnSend, true);
     messages?.addEventListener('touchmove', keepScrollLocal, { passive: true });
     messages?.addEventListener('wheel', keepScrollLocal, { passive: true });
     return () => {
+      transcriptResize.disconnect();
+      panel.removeEventListener('submit', resumeOnSend, true);
+      messages?.removeEventListener('scroll', trackScroll);
       messages?.removeEventListener('touchmove', keepScrollLocal);
       messages?.removeEventListener('wheel', keepScrollLocal);
       parent.appendChild(host);
@@ -45,7 +73,7 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
   const sheet = useRef<HTMLDivElement>(null);
   // Vaul measures its portal container when the snap points change. Use the
   // visible viewport so the composer stays above the phone keyboard.
-  const stops = useMemo(() => [Math.round(height * .95) + 'px', height + 'px'], [height]);
+  const stops = useMemo(() => [Math.round(height * restingFraction) + 'px', height + 'px'], [height]);
   useLayoutEffect(() => {
     const observer = new ResizeObserver(() => setHeight(layer.clientHeight));
     observer.observe(layer);
@@ -163,7 +191,7 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
             topControl?.focus();
           }
         }}
-        onOpenAutoFocus={event => { event.preventDefault(); handle.current?.focus({ preventScroll: true }); }}
+        onOpenAutoFocus={event => { event.preventDefault(); sheet.current?.focus({ preventScroll: true }); }}
         onCloseAutoFocus={event => {
           event.preventDefault();
           if (!launcher.hidden) launcher.focus({ preventScroll: true });
@@ -187,11 +215,11 @@ function ChatSheet({ host, panel, launcher, layer, open, close }: ChatSheetProps
             aria-label={expanded ? 'Collapse chat' : 'Expand chat'}
             onPointerDownCapture={event => { pressY.current = event.clientY; moved.current = false; }}
             onPointerMoveCapture={event => {
-              if (Math.abs(event.clientY - pressY.current) > 8) moved.current = true;
+              if (Math.abs(event.clientY - pressY.current) > dragSlop) moved.current = true;
             }}
             onPointerUpCapture={event => {
-              // Vaul's velocity snap handles flicks; a long, slow pull should also dismiss.
-              if (!expanded && event.clientY - pressY.current > height * .28) close();
+              const distanceToRest = expanded ? height - Math.round(height * restingFraction) : 0;
+              if (event.clientY - pressY.current > distanceToRest + dragSlop) close();
             }}
             onClick={() => { if (!moved.current) setExpanded(!expanded); }}
             onKeyDown={event => {
